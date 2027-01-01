@@ -3,292 +3,1844 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pizza Semsem - The Best | بيتزا سمسم</title>
+  <title>بيتزا سمسم - Pizza Semsem | المنيو والطلب أونلاين</title>
+  <meta name="description" content="اطلب أشهى البيتزا، المكرونات، الفطائر الشرقية والكريب من بيتزا سمسم - الإسكندرية (العطارين). تجربة طلب ذكية وتوصيل سريع عبر واتساب.">
+  <meta name="theme-color" content="#0B0B0D">
+
+  <!-- Open Graph & Social Sharing Preview -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ar_EG">
+  <meta property="og:title" content="بيتزا سمسم - Pizza Semsem | المنيو والطلب أونلاين">
+  <meta property="og:description" content="أشهى البيتزا، المكرونات، الفطائر الحادق والحلو والكريب في الإسكندرية. تصفح المنيو واطلب مباشرة على واتساب.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1200&q=80">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="بيتزا سمسم - Pizza Semsem">
+  <meta name="twitter:description" content="أشهى البيتزا، المكرونات، الفطائر والكريب — اطلب الآن عبر واتساب.">
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1200&q=80">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='48' fill='%230B0B0D' stroke='%23E5A93C' stroke-width='6'/%3E%3Ctext x='50' y='67' font-size='54' text-anchor='middle'%3E%F0%9F%8D%95%3C/text%3E%3C/svg%3E">
+
+  <!-- خط عربي عصري (Cairo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+
   <style>
     :root {
-      --bg: #2a1215;
-      --card: #3d1c21;
-      --card2: #4a2228;
-      --yellow: #f6c716;
-      --red: #c62828;
-      --text: #fff;
-      --muted: #e0c9cc;
-      --green: #25d366;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Arial, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding-bottom: 95px; }
-    body.no-scroll { overflow: hidden; }
-
-    header {
-      background: linear-gradient(180deg, #220d10, #3d1c21);
-      padding: 20px 15px; text-align: center; border-bottom: 3px solid var(--yellow);
-    }
-    .logo-badge {
-      width: 105px; height: 105px; border-radius: 50%; background: #222; border: 4px solid #fff;
-      margin: 0 auto 10px; display: flex; flex-direction: column; align-items: center; justify-content: center;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.5);
-    }
-    .logo-badge span.top { font-size: 12px; letter-spacing: 3px; color: var(--yellow); }
-    .logo-badge span.name {
-      background: var(--red); color: #fff; font-weight: bold; font-size: 19px;
-      padding: 3px 14px; border-radius: 6px; margin: 4px 0; border: 1px solid var(--yellow);
-    }
-    .logo-badge span.bottom { font-size: 11px; color: #ddd; }
-    header h1 { font-size: 22px; color: var(--yellow); margin-bottom: 5px; }
-    header p { font-size: 14px; color: var(--muted); }
-    .delivery-bar {
-      background: #1c090c; padding: 8px; font-size: 13px; color: var(--yellow);
-      margin-top: 10px; border-radius: 8px; font-weight: bold;
+      --bg: #0B0B0D;
+      --bg-elevated: #141418;
+      --bg-card: #18181E;
+      --bg-card-2: #202028;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(229, 169, 60, 0.35);
+      --gold: #E5A93C;
+      --gold-bright: #F6C716;
+      --amber: #FF6B2B;
+      --crimson: #D93829;
+      --text: #F8F8FA;
+      --muted: #A1A1AA;
+      --green: #25D366;
+      --green-dark: #1EBE57;
+      --radius-lg: 22px;
+      --radius-md: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 12px 35px rgba(0, 0, 0, 0.45);
     }
 
-    .controls {
-      padding: 15px; max-width: 1100px; margin: auto; display: flex; flex-direction: column; gap: 10px;
-      position: sticky; top: 0; background: rgba(42,18,21,0.96); z-index: 10; backdrop-filter: blur(5px);
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Cairo', 'Segoe UI', Tahoma, Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
-    .search-input {
-      width: 100%; padding: 12px 15px; border-radius: 10px; border: 1px solid #6b333c;
-      background: var(--card); color: #fff; font-size: 15px; outline: none;
-    }
-    .search-input:focus { border-color: var(--yellow); }
-    .tabs { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 5px; }
-    .tab-btn {
-      background: var(--card); color: #fff; border: 1px solid #6b333c;
-      padding: 8px 16px; border-radius: 20px; cursor: pointer;
-      white-space: nowrap; font-size: 14px; font-weight: bold;
-    }
-    .tab-btn.active { background: var(--yellow); color: #222; border-color: var(--yellow); }
 
-    .container { max-width: 1100px; margin: auto; padding: 10px 15px; }
+    html {
+      scroll-behavior: smooth;
+    }
 
-    /* بانر صورة واحدة لكل قسم */
-    .section-banner-wrap {
-      position: relative;
-      height: 130px;
-      border-radius: 14px;
+    body {
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(229, 169, 60, 0.11) 0%, transparent 38%),
+        radial-gradient(circle at 85% 20%, rgba(217, 56, 41, 0.10) 0%, transparent 35%),
+        radial-gradient(circle at 50% 90%, rgba(229, 169, 60, 0.06) 0%, transparent 45%);
+      background-attachment: fixed;
+      color: var(--text);
+      padding-bottom: 110px;
+      line-height: 1.55;
+      overflow-x: hidden;
+    }
+
+    body.no-scroll {
       overflow: hidden;
-      margin: 24px 0 14px;
-      border: 2px solid var(--yellow);
-      box-shadow: 0 5px 18px rgba(0,0,0,0.45);
-      background: #222;
-    }
-    .section-banner-wrap img {
-      width: 100%; height: 100%; object-fit: cover; display: block;
-    }
-    .section-banner-overlay {
-      position: absolute; inset: 0;
-      background: linear-gradient(to left, rgba(0,0,0,0.85) 20%, rgba(0,0,0,0.15) 100%);
-      display: flex; align-items: center; justify-content: flex-start;
-      padding: 0 18px;
-    }
-    .section-title {
-      background: var(--yellow); color: #222; padding: 7px 22px;
-      border-radius: 25px; font-weight: bold; font-size: 18px;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.5);
     }
 
-    .menu-grid {
+    /* شريط علوي شفاف */
+    .topbar {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 16px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-mini {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-dot {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--crimson), #8E1B12);
+      border: 1.5px solid var(--gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 21px;
+      box-shadow: 0 4px 16px rgba(217, 56, 41, 0.35);
+      flex-shrink: 0;
+    }
+
+    .brand-mini-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-mini-text strong {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .brand-mini-text span {
+      font-size: 11.5px;
+      color: var(--gold);
+      font-weight: 700;
+      letter-spacing: 0.4px;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .icon-pill-btn {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: all 0.2s ease;
+    }
+
+    .icon-pill-btn:hover {
+      border-color: var(--gold);
+      background: rgba(229, 169, 60, 0.12);
+      color: var(--gold-bright);
+      transform: translateY(-1px);
+    }
+
+    /* ============ BENTO GRID HERO ============ */
+    .bento-section {
+      max-width: 1180px;
+      margin: 8px auto 18px;
+      padding: 0 16px;
+    }
+
+    .bento-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
+    }
+
+    .bento-card {
+      position: relative;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+      --mx: 50%;
+      --my: 50%;
+    }
+
+    /* تأثير الإضاءة التفاعلية المتتبع للماوس */
+    .bento-card::before,
+    .item-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(380px circle at var(--mx) var(--my), rgba(229, 169, 60, 0.14), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .bento-card:hover::before,
+    .item-card:hover::before {
+      opacity: 1;
+    }
+
+    .bento-card:hover {
+      border-color: rgba(229, 169, 60, 0.38);
+      transform: translateY(-3px);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+    }
+
+    .bento-card > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    /* الكارت الرئيسي للهيرو */
+    .bento-hero {
+      grid-column: span 8;
+      grid-row: span 2;
+      min-height: 285px;
+      padding: 26px 26px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background:
+        linear-gradient(105deg, rgba(11, 11, 13, 0.94) 38%, rgba(11, 11, 13, 0.65) 75%, rgba(11, 11, 13, 0.35) 100%),
+        url('https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(229, 169, 60, 0.15);
+      border: 1px solid rgba(229, 169, 60, 0.4);
+      color: var(--gold-bright);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 800;
+      width: fit-content;
+      margin-bottom: 12px;
+      backdrop-filter: blur(6px);
+    }
+
+    .bento-hero h1 {
+      font-size: clamp(24px, 3.2vw, 34px);
+      font-weight: 900;
+      line-height: 1.25;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+
+    .bento-hero h1 span {
+      background: linear-gradient(90deg, var(--gold-bright), var(--amber));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .bento-hero p {
+      color: #D4D4D8;
+      font-size: 14.5px;
+      max-width: 470px;
+      margin-bottom: 18px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .btn-primary-glow {
+      background: linear-gradient(135deg, var(--gold-bright), var(--amber));
+      color: #111;
+      border: none;
+      padding: 11px 22px;
+      border-radius: 14px;
+      font-size: 14.5px;
+      font-weight: 900;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      box-shadow: 0 8px 24px rgba(246, 199, 22, 0.28);
+      transition: all 0.2s ease;
+    }
+
+    .btn-primary-glow:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 28px rgba(255, 107, 43, 0.4);
+    }
+
+    .btn-secondary-glass {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 14px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      backdrop-filter: blur(8px);
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .btn-secondary-glass:hover {
+      border-color: var(--gold);
+      background: rgba(229, 169, 60, 0.15);
+      color: var(--gold-bright);
+    }
+
+    /* كارت الحالة والمواعيد */
+    .bento-status {
+      grid-column: span 4;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(160deg, #16161D, #111116);
+    }
+
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 800;
+      width: fit-content;
+    }
+
+    .status-badge.open {
+      background: rgba(37, 211, 102, 0.14);
+      border: 1px solid rgba(37, 211, 102, 0.4);
+      color: #4ADE80;
+    }
+
+    .status-badge.closed {
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid rgba(239, 68, 68, 0.4);
+      color: #F87171;
+    }
+
+    .pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: currentColor;
+      box-shadow: 0 0 0 0 currentColor;
+      animation: pulseRing 1.8s infinite;
+    }
+
+    @keyframes pulseRing {
+      0% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0.65); }
+      70% { box-shadow: 0 0 0 8px rgba(74, 222, 128, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(74, 222, 128, 0); }
+    }
+
+    .status-hours {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .status-hours strong {
+      color: var(--text);
+      display: block;
+      font-size: 15px;
+      margin-top: 2px;
+    }
+
+    .quick-phones {
+      display: flex;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
+    .quick-phones a {
+      flex: 1;
+      text-align: center;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid var(--border);
+      color: var(--text);
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      direction: ltr;
+      transition: 0.2s;
+      white-space: nowrap;
+    }
+
+    .quick-phones a:hover {
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+
+    /* كارت التقييم والموقع */
+    .bento-rating {
+      grid-column: span 4;
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(155deg, rgba(229, 169, 60, 0.12), #141418 65%);
+    }
+
+    .rating-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .rating-stars {
+      color: var(--gold-bright);
+      font-size: 19px;
+      letter-spacing: 2px;
+    }
+
+    .rating-label {
+      font-size: 12px;
+      color: var(--gold);
+      background: rgba(229, 169, 60, 0.14);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 800;
+    }
+
+    .bento-rating p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .bento-rating-actions {
+      display: flex;
+      gap: 8px;
+    }
+
+    .bento-rating-actions a {
+      flex: 1;
+      text-align: center;
+      padding: 7px 10px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .link-map {
+      background: rgba(255, 255, 255, 0.07);
+      color: #fff;
+      border: 1px solid var(--border);
+    }
+
+    .link-map:hover {
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+
+    .link-review {
+      background: var(--gold);
+      color: #111;
+    }
+
+    .link-review:hover {
+      background: var(--gold-bright);
+    }
+
+    /* كارت الأكثر طلباً (Bento Strip) */
+    .bento-trending {
+      grid-column: span 12;
+      padding: 18px 20px;
+      background: linear-gradient(180deg, #16161C, #121217);
+    }
+
+    .bento-subhead {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 13px;
+      flex-wrap: wrap;
+    }
+
+    .bento-subhead h2 {
+      font-size: 17px;
+      font-weight: 900;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .bento-subhead span {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .trending-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
       gap: 10px;
     }
+
+    .trending-item {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 13px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      transition: 0.2s;
+    }
+
+    .trending-item:hover {
+      border-color: rgba(229, 169, 60, 0.45);
+      background: rgba(229, 169, 60, 0.06);
+      transform: translateY(-2px);
+    }
+
+    .trending-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .trending-name {
+      font-weight: 800;
+      font-size: 14.5px;
+      color: #fff;
+    }
+
+    .trending-tag {
+      font-size: 11px;
+      font-weight: 800;
+      color: #111;
+      background: linear-gradient(135deg, var(--gold-bright), var(--amber));
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .trending-desc {
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .trending-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .trending-price {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--gold-bright);
+    }
+
+    .trending-add-btn {
+      background: rgba(229, 169, 60, 0.16);
+      border: 1px solid rgba(229, 169, 60, 0.45);
+      color: var(--gold-bright);
+      padding: 4px 11px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+
+    .trending-add-btn:hover {
+      background: var(--gold-bright);
+      color: #111;
+    }
+
+    /* ============ شريط البحث والأقسام ============ */
+    .controls {
+      padding: 12px 16px;
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: sticky;
+      top: 0;
+      background: rgba(11, 11, 13, 0.88);
+      z-index: 25;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .search-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-icon {
+      position: absolute;
+      right: 14px;
+      color: var(--muted);
+      pointer-events: none;
+      font-size: 15px;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 11px 40px 11px 42px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: var(--bg-elevated);
+      color: #fff;
+      font-size: 15px;
+      outline: none;
+      transition: 0.2s;
+    }
+
+    .search-input::placeholder {
+      color: #71717A;
+    }
+
+    .search-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(229, 169, 60, 0.14);
+    }
+
+    .search-clear {
+      position: absolute;
+      left: 10px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      border: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 13px;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .search-clear.visible {
+      display: flex;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      background: var(--bg-elevated);
+      color: #D4D4D8;
+      border: 1px solid var(--border);
+      padding: 7px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      font-size: 13.5px;
+      font-weight: 700;
+      transition: all 0.2s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tab-btn:hover {
+      border-color: rgba(229, 169, 60, 0.5);
+      color: #fff;
+    }
+
+    .tab-btn.active {
+      background: linear-gradient(135deg, var(--gold-bright), var(--amber));
+      color: #111;
+      border-color: transparent;
+      font-weight: 900;
+      box-shadow: 0 4px 14px rgba(229, 169, 60, 0.28);
+    }
+
+    /* ============ المنيو والكروت ============ */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 10px 16px 20px;
+    }
+
+    .section-banner-wrap {
+      position: relative;
+      height: 138px;
+      border-radius: 20px;
+      overflow: hidden;
+      margin: 28px 0 14px;
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow);
+      background: #141418;
+    }
+
+    .section-banner-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s ease;
+    }
+
+    .section-banner-wrap:hover img {
+      transform: scale(1.03);
+    }
+
+    .section-banner-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to left, rgba(11, 11, 13, 0.90) 22%, rgba(11, 11, 13, 0.22) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 22px;
+    }
+
+    .section-title-group {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .section-title {
+      color: #fff;
+      font-weight: 900;
+      font-size: 22px;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+    }
+
+    .section-count {
+      font-size: 12.5px;
+      color: var(--gold-bright);
+      font-weight: 700;
+    }
+
+    .section-hint {
+      font-size: 13px;
+      color: var(--gold-bright);
+      background: rgba(229, 169, 60, 0.09);
+      padding: 7px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(229, 169, 60, 0.28);
+      margin-bottom: 12px;
+      display: inline-block;
+    }
+
+    /* Bento-style Menu Grid */
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 12px;
+    }
+
     .item-card {
-      background: var(--card); border-radius: 12px; padding: 12px 14px;
-      border: 1px solid #592a31; display: flex; flex-direction: column; gap: 9px;
+      position: relative;
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      padding: 15px;
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow: hidden;
+      transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease;
+      --mx: 50%;
+      --my: 50%;
+      opacity: 0;
+      transform: translateY(14px);
     }
+
+    .item-card.revealed {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .item-card:hover {
+      border-color: rgba(229, 169, 60, 0.42);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.45);
+    }
+
+    .item-card.featured-card {
+      background: linear-gradient(150deg, rgba(229, 169, 60, 0.10), var(--bg-card) 58%);
+      border-color: rgba(229, 169, 60, 0.32);
+    }
+
+    .item-card > * {
+      position: relative;
+      z-index: 2;
+    }
+
+    .item-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
     .item-name {
-      font-weight: bold; font-size: 16px; color: #fff; line-height: 1.35;
+      font-weight: 800;
+      font-size: 16px;
+      color: #fff;
+      line-height: 1.35;
     }
-    .prices { display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; }
+
+    .item-badge {
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--gold-bright), var(--amber));
+      color: #111;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .item-desc {
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-top: -4px;
+    }
+
+    .prices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: auto;
+      padding-top: 2px;
+    }
+
     .price-pill {
-      background: var(--card2); border: 1px solid #7a3b45;
-      padding: 6px 11px; border-radius: 8px; font-size: 13px;
-      display: flex; align-items: center; gap: 6px; cursor: pointer;
-      transition: 0.15s; user-select: none;
+      background: var(--bg-card-2);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.10);
+      padding: 6px 11px;
+      border-radius: 11px;
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      user-select: none;
     }
-    .price-pill:hover { border-color: var(--yellow); background: #5c2a33; }
-    .price-pill:active { transform: scale(0.94); background: var(--yellow); color: #222; }
-    .price-pill:active b { color: #222; }
-    .price-pill b { color: var(--yellow); }
 
+    .price-pill:hover {
+      border-color: var(--gold);
+      background: rgba(229, 169, 60, 0.12);
+    }
+
+    .price-pill:active {
+      transform: scale(0.95);
+    }
+
+    .price-pill b {
+      color: var(--gold-bright);
+      font-weight: 900;
+    }
+
+    .pill-plus {
+      width: 19px;
+      height: 19px;
+      border-radius: 6px;
+      background: rgba(229, 169, 60, 0.18);
+      color: var(--gold-bright);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 14px;
+      line-height: 1;
+    }
+
+    /* عداد مباشر (+ / -) على الصنف المضاف */
+    .pill-stepper {
+      background: rgba(229, 169, 60, 0.14);
+      border: 1px solid var(--gold);
+      border-radius: 11px;
+      padding: 4px 6px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+
+    .pill-stepper-label {
+      color: #fff;
+      padding: 0 2px;
+    }
+
+    .pill-stepper-label b {
+      color: var(--gold-bright);
+    }
+
+    .mini-step-btn {
+      width: 23px;
+      height: 23px;
+      border-radius: 7px;
+      border: none;
+      background: var(--gold-bright);
+      color: #111;
+      font-weight: 900;
+      font-size: 15px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.12s;
+    }
+
+    .mini-step-btn.minus {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+    }
+
+    .mini-step-btn:active {
+      transform: scale(0.88);
+    }
+
+    .mini-step-qty {
+      min-width: 16px;
+      text-align: center;
+      font-weight: 900;
+      color: var(--gold-bright);
+    }
+
+    /* ============ الفوتر ============ */
     .info-section {
-      margin-top: 30px; background: var(--card); padding: 20px; border-radius: 12px;
-      border: 1px solid #6b333c; text-align: center;
+      max-width: 1180px;
+      margin: 34px auto 0;
+      padding: 0 16px;
     }
-    .info-section h3 { color: var(--yellow); margin-bottom: 10px; }
-    .info-section p { margin: 6px 0; color: var(--muted); }
-    .info-section a { color: #fff; font-weight: bold; text-decoration: none; }
 
-    .map-btn {
-      display: inline-block; margin-top: 12px; background: var(--yellow); color: #222;
-      padding: 10px 22px; border-radius: 25px; font-weight: bold; font-size: 14px;
-      text-decoration: none; transition: 0.2s;
+    .footer-bento {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 14px;
     }
-    .map-btn:hover { background: #ffd738; }
 
+    .footer-card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+    }
+
+    .footer-contact {
+      grid-column: span 7;
+    }
+
+    .footer-review {
+      grid-column: span 5;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(155deg, rgba(229, 169, 60, 0.12), var(--bg-elevated) 70%);
+    }
+
+    .footer-card h3 {
+      color: var(--gold-bright);
+      font-size: 18px;
+      font-weight: 900;
+      margin-bottom: 12px;
+    }
+
+    .footer-card p {
+      color: var(--muted);
+      font-size: 14px;
+      margin: 7px 0;
+    }
+
+    .footer-card a.contact-link {
+      color: #fff;
+      font-weight: 800;
+      text-decoration: none;
+      border-bottom: 1px dashed rgba(229, 169, 60, 0.5);
+    }
+
+    .footer-card a.contact-link:hover {
+      color: var(--gold-bright);
+    }
+
+    .stars-link {
+      display: inline-block;
+      font-size: 40px;
+      line-height: 1.1;
+      color: var(--gold-bright);
+      text-decoration: none;
+      margin: 8px 0;
+      transition: transform 0.2s;
+    }
+
+    .stars-link:hover {
+      transform: scale(1.08);
+    }
+
+    /* زرار الصعود للأعلى */
+    .scroll-top-btn {
+      position: fixed;
+      bottom: 84px;
+      left: 16px;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: rgba(20, 20, 24, 0.92);
+      border: 1px solid var(--gold);
+      color: var(--gold-bright);
+      font-size: 19px;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 35;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(12px);
+      transition: all 0.25s ease;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+    }
+
+    .scroll-top-btn.show {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .scroll-top-btn:hover {
+      background: var(--gold-bright);
+      color: #111;
+    }
+
+    /* ============ شريط السلة السفلي ============ */
     .cart-bar {
-      position: fixed; bottom: 0; left: 0; right: 0;
-      background: #1c090c; border-top: 2px solid var(--yellow);
-      padding: 10px 15px; display: flex; justify-content: space-between; align-items: center;
-      gap: 10px; z-index: 30;
+      position: fixed;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 680px;
+      background: rgba(20, 20, 25, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1.5px solid rgba(229, 169, 60, 0.55);
+      border-radius: 20px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      z-index: 40;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.7);
     }
-    .cart-info-btn {
-      background: var(--card2); color: #fff; border: 1px solid var(--yellow);
-      padding: 9px 14px; border-radius: 25px; font-weight: bold; cursor: pointer;
-      display: flex; align-items: center; gap: 8px; font-size: 14px;
-    }
-    .cart-info-btn span { color: var(--yellow); }
-    .whatsapp-btn {
-      background: var(--green); color: #fff; border: none; padding: 10px 16px;
-      border-radius: 25px; font-weight: bold; cursor: pointer; font-size: 14px; white-space: nowrap;
-    }
-    .whatsapp-btn:hover { background: #1ebe57; }
 
-    .drawer-overlay {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.7);
-      opacity: 0; visibility: hidden; transition: 0.25s; z-index: 90;
+    .cart-info-btn {
+      background: transparent;
+      color: #fff;
+      border: none;
+      padding: 4px 8px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14.5px;
+      transition: transform 0.2s;
     }
-    .drawer-overlay.open { opacity: 1; visibility: visible; }
+
+    .cart-info-btn.bump {
+      transform: scale(1.06);
+    }
+
+    .cart-count-pill {
+      background: linear-gradient(135deg, var(--gold-bright), var(--amber));
+      color: #111;
+      min-width: 26px;
+      height: 26px;
+      padding: 0 7px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 13px;
+    }
+
+    .cart-total-highlight {
+      color: var(--gold-bright);
+      font-weight: 900;
+    }
+
+    .whatsapp-btn {
+      background: linear-gradient(135deg, var(--green), #16A34A);
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 14px;
+      font-weight: 900;
+      cursor: pointer;
+      font-size: 14px;
+      white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(37, 211, 102, 0.28);
+      transition: 0.2s;
+    }
+
+    .whatsapp-btn:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 8px 22px rgba(37, 211, 102, 0.42);
+    }
+
+    /* ============ درج السلة ============ */
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      backdrop-filter: blur(4px);
+      opacity: 0;
+      visibility: hidden;
+      transition: 0.25s;
+      z-index: 90;
+    }
+
+    .drawer-overlay.open {
+      opacity: 1;
+      visibility: visible;
+    }
 
     .cart-drawer {
-      position: fixed; top: 0; left: 0; bottom: 0; width: 100%; max-width: 430px;
-      background: #241014; border-right: 3px solid var(--yellow);
-      transform: translateX(-105%); transition: transform 0.28s ease;
-      z-index: 100; display: flex; flex-direction: column; box-shadow: 8px 0 30px rgba(0,0,0,0.7);
+      position: fixed;
+      top: 0;
+      left: 0;
+      bottom: 0;
+      width: 100%;
+      max-width: 460px;
+      background: #121216;
+      border-right: 1px solid rgba(229, 169, 60, 0.4);
+      transform: translateX(-105%);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 12px 0 40px rgba(0, 0, 0, 0.8);
     }
-    .cart-drawer.open { transform: translateX(0); }
+
+    .cart-drawer.open {
+      transform: translateX(0);
+    }
+
     .drawer-header {
-      background: #1a0a0d; padding: 15px 16px; border-bottom: 2px solid var(--yellow);
-      display: flex; justify-content: space-between; align-items: center;
+      background: #0D0D10;
+      padding: 15px 18px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
     }
-    .drawer-header h3 { color: var(--yellow); font-size: 18px; }
+
+    .drawer-header h3 {
+      color: var(--gold-bright);
+      font-size: 18px;
+      font-weight: 900;
+    }
+
     .close-btn {
-      background: var(--red); color: #fff; border: none; width: 34px; height: 34px;
-      border-radius: 50%; font-size: 18px; cursor: pointer; font-weight: bold;
+      background: rgba(255, 255, 255, 0.08);
+      color: #fff;
+      border: 1px solid var(--border);
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: 0.15s;
     }
-    .drawer-body { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; }
-    .empty-cart { text-align: center; color: var(--muted); padding: 40px 10px; font-size: 15px; }
+
+    .close-btn:hover {
+      background: var(--crimson);
+      border-color: var(--crimson);
+    }
+
+    .drawer-body {
+      flex: 1;
+      overflow-y: auto;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .empty-cart {
+      text-align: center;
+      color: var(--muted);
+      padding: 40px 14px;
+      font-size: 15px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .cart-items-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
 
     .cart-row {
-      background: var(--card); border: 1px solid #5d2b33; border-radius: 10px;
-      padding: 10px; display: flex; gap: 10px; align-items: center;
-    }
-    .cart-emoji {
-      width: 42px; height: 42px; border-radius: 8px; border: 1px solid var(--yellow);
-      background: #222; display: flex; align-items: center; justify-content: center;
-      font-size: 22px; flex-shrink: 0;
-    }
-    .cart-row-info { flex: 1; min-width: 0; }
-    .cart-row-title { font-weight: bold; font-size: 14px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-    .cart-row-sub { font-size: 12px; color: var(--muted); margin-top: 3px; }
-    .cart-row-sub b { color: var(--yellow); }
-    .qty-controls { display: flex; align-items: center; gap: 6px; }
-    .qty-btn {
-      background: #222; color: var(--yellow); border: 1px solid #555;
-      width: 26px; height: 26px; border-radius: 6px; cursor: pointer; font-weight: bold;
-    }
-    .qty-num { min-width: 20px; text-align: center; font-weight: bold; }
-    .remove-btn {
-      background: transparent; color: #ff6b6b; border: none; cursor: pointer; font-size: 16px; padding: 4px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 11px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
+    .cart-row-main {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .cart-emoji {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      border: 1px solid rgba(229, 169, 60, 0.45);
+      background: #1C1C24;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      flex-shrink: 0;
+    }
+
+    .cart-row-info {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cart-row-title {
+      font-weight: 800;
+      font-size: 14px;
+      line-height: 1.35;
+    }
+
+    .cart-row-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .cart-row-sub b {
+      color: var(--gold-bright);
+    }
+
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+
+    .qty-btn {
+      background: #23232D;
+      color: var(--gold-bright);
+      border: 1px solid var(--border);
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 900;
+      font-size: 15px;
+    }
+
+    .qty-num {
+      min-width: 20px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .remove-btn {
+      background: transparent;
+      color: #F87171;
+      border: none;
+      cursor: pointer;
+      font-size: 16px;
+      padding: 4px;
+    }
+
+    .extra-target-box {
+      background: rgba(229, 169, 60, 0.06);
+      border: 1px dashed rgba(229, 169, 60, 0.4);
+      border-radius: 10px;
+      padding: 7px 9px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--gold-bright);
+    }
+
+    .extra-target-box select {
+      flex: 1;
+      background: #1C1C24;
+      color: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 5px 8px;
+      font-size: 12.5px;
+      outline: none;
+    }
+
+    /* اقتراحات سريعة */
+    .upsell-box {
+      background: rgba(229, 169, 60, 0.07);
+      border: 1px solid rgba(229, 169, 60, 0.25);
+      border-radius: 14px;
+      padding: 11px 12px;
+    }
+
+    .upsell-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--gold-bright);
+      margin-bottom: 8px;
+    }
+
+    .upsell-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .upsell-btn {
+      background: var(--bg-card);
+      color: #fff;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: 0.15s;
+    }
+
+    .upsell-btn:hover {
+      border-color: var(--gold);
+      background: var(--bg-card-2);
+    }
+
+    .upsell-btn b {
+      color: var(--gold-bright);
+    }
+
+    /* فورم العميل */
     .customer-form {
-      background: var(--card); border: 1px solid #5d2b33; border-radius: 10px;
-      padding: 12px; display: flex; flex-direction: column; gap: 8px; margin-top: 6px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
     }
-    .customer-form h4 { color: var(--yellow); font-size: 15px; margin-bottom: 2px; }
-    .customer-form input, .customer-form textarea {
-      width: 100%; padding: 10px; border-radius: 8px; border: 1px solid #6b333c;
-      background: var(--card2); color: #fff; font-size: 14px; outline: none;
+
+    .customer-form h4 {
+      color: var(--gold-bright);
+      font-size: 15px;
+      font-weight: 900;
     }
-    .customer-form input:focus, .customer-form textarea:focus { border-color: var(--yellow); }
-    .radio-group { display: flex; gap: 10px; }
+
+    .customer-form input,
+    .customer-form select,
+    .customer-form textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #121217;
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+      transition: 0.18s;
+    }
+
+    .customer-form input:focus,
+    .customer-form select:focus,
+    .customer-form textarea:focus {
+      border-color: var(--gold);
+    }
+
+    .field-error {
+      border-color: #F87171 !important;
+      box-shadow: 0 0 0 2px rgba(248, 113, 113, 0.2);
+    }
+
+    .hidden-field {
+      display: none !important;
+    }
+
+    .radio-group {
+      display: flex;
+      gap: 8px;
+    }
+
     .radio-label {
-      flex: 1; background: var(--card2); border: 1px solid #6b333c; padding: 8px;
-      border-radius: 8px; text-align: center; cursor: pointer; font-size: 13px; font-weight: bold;
+      flex: 1;
+      background: #121217;
+      border: 1px solid var(--border);
+      padding: 9px;
+      border-radius: 10px;
+      text-align: center;
+      cursor: pointer;
+      font-size: 13.5px;
+      font-weight: 800;
+      transition: 0.15s;
     }
-    .radio-label input { display: none; }
-    .radio-label:has(input:checked) { background: var(--yellow); color: #222; border-color: var(--yellow); }
+
+    .radio-label input {
+      display: none;
+    }
+
+    .radio-label.selected {
+      background: linear-gradient(135deg, var(--gold-bright), var(--amber));
+      color: #111;
+      border-color: transparent;
+    }
+
+    /* زرار الـ GPS */
+    .gps-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .gps-btn {
+      width: 100%;
+      background: rgba(229, 169, 60, 0.12);
+      border: 1px dashed rgba(229, 169, 60, 0.55);
+      color: var(--gold-bright);
+      padding: 9px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      transition: 0.2s;
+    }
+
+    .gps-btn:hover {
+      background: rgba(229, 169, 60, 0.2);
+    }
+
+    .gps-btn.located {
+      background: rgba(37, 211, 102, 0.14);
+      border: 1px solid rgba(37, 211, 102, 0.5);
+      color: #4ADE80;
+    }
 
     .drawer-footer {
-      background: #1a0a0d; border-top: 2px solid var(--yellow);
-      padding: 14px; display: flex; flex-direction: column; gap: 10px;
-    }
-    .drawer-total { display: flex; justify-content: space-between; font-size: 17px; font-weight: bold; }
-    .drawer-total span { color: var(--yellow); }
-    .drawer-actions { display: flex; gap: 8px; }
-    .clear-btn {
-      background: #442026; color: #ffb3b3; border: 1px solid #7a3b45;
-      padding: 11px 14px; border-radius: 10px; cursor: pointer; font-weight: bold; font-size: 14px;
-    }
-    .send-btn {
-      flex: 1; background: var(--green); color: #fff; border: none;
-      padding: 11px 14px; border-radius: 10px; cursor: pointer; font-weight: bold; font-size: 15px;
+      background: #0D0D10;
+      border-top: 1px solid var(--border);
+      padding: 13px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
 
-    .toast {
-      position: fixed; top: 16px; left: 50%; transform: translateX(-50%) translateY(-80px);
-      background: var(--yellow); color: #222; padding: 9px 18px; border-radius: 25px;
-      font-weight: bold; font-size: 14px; z-index: 200; transition: 0.25s;
-      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+    .summary-lines {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 13.5px;
+      color: var(--muted);
     }
-    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    .summary-line {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .drawer-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 17.5px;
+      font-weight: 900;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+
+    .drawer-total span:last-child {
+      color: var(--gold-bright);
+    }
+
+    .drawer-actions {
+      display: flex;
+      gap: 8px;
+      margin-top: 2px;
+    }
+
+    .clear-btn {
+      background: rgba(255, 255, 255, 0.06);
+      color: #FCA5A5;
+      border: 1px solid rgba(248, 113, 113, 0.3);
+      padding: 11px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    .send-btn {
+      flex: 1;
+      background: linear-gradient(135deg, var(--green), #16A34A);
+      color: #fff;
+      border: none;
+      padding: 11px 14px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 900;
+      font-size: 15px;
+      transition: 0.15s;
+    }
+
+    .send-btn:hover {
+      filter: brightness(1.06);
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-100px);
+      background: linear-gradient(135deg, var(--gold-bright), var(--amber));
+      color: #111;
+      padding: 10px 22px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 14px;
+      z-index: 250;
+      transition: 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.55);
+      white-space: nowrap;
+      max-width: 92vw;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      .bento-hero { grid-column: span 12; min-height: 255px; }
+      .bento-status { grid-column: span 6; }
+      .bento-rating { grid-column: span 6; }
+      .trending-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-contact, .footer-review { grid-column: span 12; }
+    }
+
+    @media (max-width: 600px) {
+      .bento-status, .bento-rating { grid-column: span 12; }
+      .trending-grid { grid-template-columns: 1fr; }
+      .bento-hero { padding: 20px 18px; }
+      .section-banner-wrap { height: 118px; }
+      .topbar-actions .hide-xs { display: none; }
+      .cart-bar { bottom: 10px; padding: 9px 11px; }
+      .cart-info-btn { font-size: 13.5px; }
+      .whatsapp-btn { padding: 9px 14px; font-size: 13px; }
+    }
   </style>
 </head>
 <body>
 
-<header>
-  <div class="logo-badge">
-    <span class="top">Pizza</span>
-    <span class="name">Semsem</span>
-    <span class="bottom">The Best</span>
+<!-- شريط علوي -->
+<nav class="topbar">
+  <a href="#" class="brand-mini">
+    <div class="brand-dot">🍕</div>
+    <div class="brand-mini-text">
+      <strong>بيتزا سمسم</strong>
+      <span>Pizza Semsem • The Best</span>
+    </div>
+  </a>
+  <div class="topbar-actions">
+    <button type="button" class="icon-pill-btn" onclick="shareMenu()">
+      <span>🔗</span><span class="hide-xs">شارك المنيو</span>
+    </button>
+    <a href="tel:01208917431" class="icon-pill-btn">
+      <span>📞</span><span>اتصل بنا</span>
+    </a>
   </div>
-  <h1>بيتزا سمسم - Pizza Semsem</h1>
-  <p>أشهى البيتزا، المكرونات، الفطائر والكريب</p>
-  <div class="delivery-bar">خدمة توصيل الطلبات: 3923969 / 01208917431</div>
-</header>
+</nav>
 
-<div class="controls">
-  <input type="text" id="searchInput" class="search-input" placeholder="ابحث عن أكلة (بيتزا، مكرونة، فطيرة، كريب...)">
+<!-- قسم الـ Bento Grid الرئيسي -->
+<section class="bento-section">
+  <div class="bento-grid">
+
+    <!-- 1. الكارت الرئيسي (Hero) -->
+    <div class="bento-card bento-hero" data-glow>
+      <div>
+        <div class="hero-eyebrow">🔥 طازة من الفرن • الإسكندرية - العطارين</div>
+        <h1>طعم أصلي يفرق معاك..<br><span>بيتزا، فطائر، مكرونات وكريب</span></h1>
+        <p>اختار وجبتك، حدد موقعك بالـ GPS، وابعت طلبك مباشرة على واتساب في ثواني من غير مكالمات أو انتظار.</p>
+      </div>
+      <div class="hero-ctas">
+        <a href="#controlsBar" class="btn-primary-glow">🍽️ تصفح المنيو الآن</a>
+        <button type="button" id="heroReorderBtn" class="btn-secondary-glass" style="display:none;" onclick="reorderLastOrder()">
+          🔁 إعادة آخر طلب
+        </button>
+        <a href="#footerInfo" class="btn-secondary-glass">📍 العنوان والتواصل</a>
+      </div>
+    </div>
+
+    <!-- 2. كارت حالة المطعم والمواعيد -->
+    <div class="bento-card bento-status" data-glow>
+      <div id="liveStatusBadge" class="status-badge open">
+        <span class="pulse-dot"></span>
+        <span id="liveStatusText">مفتوح الآن لاستقبال الطلبات</span>
+      </div>
+      <div class="status-hours">
+        مواعيد العمل اليومية
+        <strong>12:00 ظهراً — 2:00 صباحاً</strong>
+      </div>
+      <div class="quick-phones">
+        <a href="tel:033923969">☎️ 03-3923969</a>
+        <a href="tel:01208917431">📱 01208917431</a>
+      </div>
+    </div>
+
+    <!-- 3. كارت التقييم والموقع -->
+    <div class="bento-card bento-rating" data-glow>
+      <div class="rating-top">
+        <div class="rating-stars">★★★★★</div>
+        <span class="rating-label">العطارين • الإسكندرية</span>
+      </div>
+      <p>📍 9 مول الوطنية - شارع صلاح الدين العطارين. شاركنا تقييمك أو افتح اللوكيشن مباشرة.</p>
+      <div class="bento-rating-actions">
+        <a href="https://maps.app.goo.gl/UEP7KBSRr4RhfxL1A" target="_blank" rel="noopener" class="link-map">🗺️ الخريطة</a>
+        <a href="https://search.google.com/local/writereview?placeid=ChIJZSuBR6XD9RQROwWaAQldV1s" target="_blank" rel="noopener" class="link-review">⭐ قيّمنا على جوجل</a>
+      </div>
+    </div>
+
+    <!-- 4. كارت الأكثر طلباً (Bento Strip) -->
+    <div class="bento-card bento-trending" data-glow>
+      <div class="bento-subhead">
+        <h2>🔥 الأكثر طلباً في بيتزا سمسم</h2>
+        <span>إضافة سريعة لأشهر اختيارات عملائنا</span>
+      </div>
+      <div class="trending-grid" id="trendingGrid"></div>
+    </div>
+
+  </div>
+</section>
+
+<!-- شريط البحث والأقسام -->
+<div class="controls" id="controlsBar">
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="searchInput" class="search-input" placeholder="ابحث عن أكلة (بيتزا، مكرونة، فطيرة، كريب، جمبري...)">
+    <button type="button" id="searchClear" class="search-clear" aria-label="مسح البحث">✕</button>
+  </div>
   <div class="tabs" id="tabsContainer"></div>
 </div>
 
-<div class="container" id="menuContainer"></div>
+<!-- المنيو -->
+<main class="container" id="menuContainer"></main>
 
-<div class="info-section">
-  <h3>عنوان المطعم والتواصل</h3>
-  <p>📍 9 مول الوطنية - شارع صلاح الدين العطارين</p>
-  <p>📞 تليفون: <a href="tel:3923969">3923969</a> / <a href="tel:01208917431">01208917431</a></p>
-  <p>💬 واتساب الطلبات: <a href="https://wa.me/201208917431" target="_blank">01208917431</a></p>
-  <a href="https://maps.app.goo.gl/UEP7KBSRr4RhfxL1A" target="_blank" class="map-btn">📍 افتح الموقع على خرائط جوجل</a>
-  <div style="margin-top:18px">
-    <p>قيّمنا على جوجل</p>
-    <a href="https://search.google.com/local/writereview?placeid=ChIJZSuBR6XD9RQROwWaAQldV1s" target="_blank" rel="noopener" aria-label="قيّمنا على جوجل" style="display:inline-block;font-size:44px;color:var(--yellow);text-decoration:none">★★★★★</a>
+<!-- الفوتر (Bento Footer) -->
+<section class="info-section" id="footerInfo">
+  <div class="footer-bento">
+    <div class="footer-card footer-contact">
+      <h3>📍 عنوان المطعم والتواصل</h3>
+      <p>العنوان: 9 مول الوطنية - شارع صلاح الدين، العطارين، الإسكندرية</p>
+      <p>مواعيد العمل: يومياً من 12 ظهراً حتى 2 صباحاً</p>
+      <p>
+        التليفون:
+        <a class="contact-link" href="tel:033923969" dir="ltr">03-3923969</a>
+        &nbsp;/&nbsp;
+        <a class="contact-link" href="tel:01208917431" dir="ltr">01208917431</a>
+      </p>
+      <p>
+        واتساب الطلبات:
+        <a class="contact-link" href="https://wa.me/201208917431" target="_blank" rel="noopener" dir="ltr">01208917431</a>
+      </p>
+      <div style="margin-top:14px; display:flex; gap:10px; flex-wrap:wrap;">
+        <a href="https://maps.app.goo.gl/UEP7KBSRr4RhfxL1A" target="_blank" rel="noopener" class="btn-primary-glow" style="padding:9px 18px; font-size:13.5px;">
+          📍 افتح الموقع على خرائط جوجل
+        </a>
+        <button type="button" class="btn-secondary-glass" style="padding:9px 16px; font-size:13.5px;" onclick="shareMenu()">
+          🔗 شارك رابط المنيو
+        </button>
+      </div>
+    </div>
+
+    <div class="footer-card footer-review">
+      <h3>⭐ رأيك يهمنا</h3>
+      <p>لو جربت بيتزا سمسم وعجبك الأكل، تقييمك على جوجل بيساعدنا نكبر ونقدم لك الأفضل دايماً.</p>
+      <a href="https://search.google.com/local/writereview?placeid=ChIJZSuBR6XD9RQROwWaAQldV1s" target="_blank" rel="noopener" aria-label="قيّمنا على جوجل" class="stars-link">★★★★★</a>
+      <p style="font-size:12.5px; color:var(--gold);">اضغط على النجوم لكتابة تقييمك</p>
+    </div>
   </div>
-</div>
+</section>
 
+<!-- زرار الصعود للأعلى -->
+<button type="button" id="scrollTopBtn" class="scroll-top-btn" aria-label="الصعود للأعلى" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</button>
+
+<!-- شريط السلة السفلي العائم -->
 <div class="cart-bar">
-  <button class="cart-info-btn" onclick="openCart()">
-    🛒 السلة: <span id="cartCount">0</span> صنف — <span id="cartTotal">0</span> ج
+  <button type="button" class="cart-info-btn" id="cartInfoBtn" onclick="openCart()">
+    <span class="cart-count-pill" id="cartCount">0</span>
+    <span>السلة: <span class="cart-total-highlight" id="cartTotal">0</span> ج</span>
   </button>
-  <button class="whatsapp-btn" onclick="openCart()">عرض السلة والطلب</button>
+  <button type="button" class="whatsapp-btn" onclick="openCart()">عرض السلة وإتمام الطلب</button>
 </div>
 
 <div class="drawer-overlay" id="drawerOverlay" onclick="closeCart()"></div>
 
+<!-- درج السلة -->
 <aside class="cart-drawer" id="cartDrawer" aria-label="سلة الطلبات">
   <div class="drawer-header">
     <h3>🛒 سلة الطلبات</h3>
-    <button class="close-btn" onclick="closeCart()">✕</button>
+    <button type="button" class="close-btn" onclick="closeCart()" aria-label="إغلاق">✕</button>
   </div>
-  <div class="drawer-body" id="drawerBody"></div>
+
+  <div class="drawer-body" id="drawerBody">
+    <div id="emptyCartBox" class="empty-cart">
+      <div>🛒 السلة فاضية حالياً<br>اضغط على أي سعر في المنيو لإضافته للسلة</div>
+      <button type="button" id="cartReorderBtn" class="btn-secondary-glass" style="display:none;" onclick="reorderLastOrder()">
+        🔁 استرجاع آخر طلب ليك
+      </button>
+    </div>
+
+    <div id="cartItemsList" class="cart-items-list"></div>
+
+    <div id="upsellBox" class="upsell-box" style="display:none;">
+      <div class="upsell-title">🍟 تحب تضيف مع طلبك؟</div>
+      <div class="upsell-list" id="upsellList"></div>
+    </div>
+
+    <div id="customerFormBox" class="customer-form" style="display:none;">
+      <h4>📋 بيانات التوصيل والاستلام</h4>
+      <div class="radio-group">
+        <label class="radio-label selected" id="labelDelivery">
+          <input type="radio" name="orderType" value="توصيل" checked onchange="handleOrderTypeChange()"> 🛵 توصيل
+        </label>
+        <label class="radio-label" id="labelPickup">
+          <input type="radio" name="orderType" value="استلام" onchange="handleOrderTypeChange()"> 🏪 استلام من الفرع
+        </label>
+      </div>
+
+      <input type="text" id="custName" placeholder="الاسم بالكامل *" autocomplete="name">
+      <input type="tel" id="custPhone" placeholder="رقم الموبايل (11 رقم مثال: 012xxxxxxxx) *" autocomplete="tel" maxlength="14">
+
+      <div id="deliveryFieldsWrap" style="display:flex; flex-direction:column; gap:9px;">
+        <select id="custZone" onchange="handleZoneChange()">
+          <!-- يتم تعبئتها تلقائياً من قائمة مناطق الإسكندرية -->
+        </select>
+
+        <input type="text" id="custAddress" placeholder="العنوان بالتفصيل (الشارع، رقم العمارة، الدور) *" autocomplete="street-address">
+
+        <div class="gps-row">
+          <button type="button" id="gpsBtn" class="gps-btn" onclick="detectGPSLocation()">
+            📍 حدد موقعي الحالي (GPS) لتوصيل أسرع
+          </button>
+        </div>
+      </div>
+
+      <textarea id="custNotes" rows="2" placeholder="ملاحظات إضافية (بدون بصل، حار، تقطيع معين...)"></textarea>
+    </div>
+  </div>
+
   <div class="drawer-footer">
+    <div class="summary-lines" id="summaryLines" style="display:none;">
+      <div class="summary-line">
+        <span>إجمالي الأصناف:</span>
+        <span id="subtotalText">0 جنيه</span>
+      </div>
+      <div class="summary-line" id="deliveryLine">
+        <span>مصاريف التوصيل:</span>
+        <span id="deliveryFeeText">تُحدد حسب المنطقة</span>
+      </div>
+    </div>
+
     <div class="drawer-total">
       <span>الإجمالي النهائي:</span>
       <span id="drawerTotal">0 جنيه</span>
     </div>
+
     <div class="drawer-actions">
-      <button class="clear-btn" onclick="clearCart()">تفريغ</button>
-      <button class="send-btn" onclick="sendWhatsAppOrder()">إرسال الطلب واتساب</button>
+      <button type="button" class="clear-btn" onclick="clearCart()">تفريغ</button>
+      <button type="button" class="send-btn" onclick="sendWhatsAppOrder()">إرسال الطلب واتساب</button>
     </div>
   </div>
 </aside>
@@ -296,99 +1848,116 @@
 <div class="toast" id="toast">تمت الإضافة للسلة</div>
 
 <script>
+  /* ================= إعدادات المطعم (سهل تعديلها من هنا) ================= */
   const WHATSAPP_NUM = "201208917431";
+  const OPEN_HOUR = 12;   // الساعة 12 ظهراً
+  const CLOSE_HOUR = 2;   // الساعة 2 صباحاً (اليوم التالي)
 
-  const FOODISH = (cat, n) => `https://foodish-api.com/images/${cat}/${cat}${n}.jpg`;
-  const UNSPLASH = (id) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=900&q=80`;
+  /*
+    اختياري: لو حابب مستقبلاً تربط الأسعار بـ Google Sheet مجاني:
+    انشر الشيت كـ CSV (File -> Share -> Publish to web -> CSV) وحط الرابط هنا.
+    الأعمدة المطلوبة في الشيت: name,size,price,available (حيث available = 1 أو 0)
+  */
+  const GOOGLE_SHEET_CSV_URL = "";
+
+  // مناطق التوصيل وأسعارها (يمكنك تعديل الأسعار أو إضافة مناطق بسهولة)
+  const DELIVERY_ZONES = [
+    { id: "", label: "— اختر منطقتك لحساب التوصيل —", fee: null },
+    { id: "العطارين", label: "العطارين (15 ج)", fee: 15 },
+    { id: "محطة الرمل", label: "محطة الرمل (15 ج)", fee: 15 },
+    { id: "المنشية", label: "المنشية (20 ج)", fee: 20 },
+    { id: "محرم بك", label: "محرم بك (20 ج)", fee: 20 },
+    { id: "الأزاريطة / الشاطبي", label: "الأزاريطة / الشاطبي (20 ج)", fee: 20 },
+    { id: "كامب شيزار / الإبراهيمية", label: "كامب شيزار / الإبراهيمية (25 ج)", fee: 25 },
+    { id: "سبورتنج / كليوباترا", label: "سبورتنج / كليوباترا (25 ج)", fee: 25 },
+    { id: "بحري / الأنفوشي", label: "بحري / الأنفوشي (25 ج)", fee: 25 },
+    { id: "سموحة / سيدي جابر", label: "سموحة / سيدي جابر (30 ج)", fee: 30 },
+    { id: "رشدي / كفر عبده / جليم", label: "رشدي / كفر عبده / جليم (35 ج)", fee: 35 },
+    { id: "أخرى", label: "منطقة أخرى (يُحدد التوصيل عبر واتساب)", fee: null }
+  ];
+
+  const CART_STORAGE_KEY = "pizza_semsem_cart_v3";
+  const CUSTOMER_STORAGE_KEY = "pizza_semsem_customer_v3";
+  const LAST_ORDER_KEY = "pizza_semsem_last_order_v3";
+
+  const UNSPLASH = (id) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=1000&q=80`;
 
   const CATEGORY_EMOJI = {
     "البيتزا": "🍕",
     "المكرونات": "🍝",
     "إضافات": "🧀",
-    "فطائر حادق": "🥟",
+    "فطائر حادق": "🥧",
     "فطائر حلو": "🥞",
     "كريب حادق": "🌯",
     "كريب حلو": "🍫",
     "بطاطس ومشروبات": "🍟"
   };
 
-  // صورة غلاف واحدة مناسبة لكل قسم
+  // صور مختلفة ومناسبة لكل قسم مع Fallback تلقائي
   const categoryBanners = {
-    "البيتزا": FOODISH("pizza", 1),
-    "المكرونات": FOODISH("pasta", 1),
-    "إضافات": FOODISH("pizza", 19),
-    "فطائر حادق": FOODISH("dosa", 1),
-    "فطائر حلو": FOODISH("dessert", 1),
-    "كريب حادق": FOODISH("dosa", 19),
-    "كريب حلو": FOODISH("dessert", 13),
+    "البيتزا": UNSPLASH("photo-1513104890138-7c749659a591"),
+    "المكرونات": UNSPLASH("photo-1621996346565-e3dbc646d9a9"),
+    "إضافات": UNSPLASH("photo-1486297678162-eb2a19b0a32d"),
+    "فطائر حادق": UNSPLASH("photo-1565299624946-b28f40a0ae38"),
+    "فطائر حلو": UNSPLASH("photo-1519676867240-f03562e64548"),
+    "كريب حادق": UNSPLASH("photo-1626700051175-6818013e1d4f"),
+    "كريب حلو": UNSPLASH("photo-1587314168485-3236d6710814"),
     "بطاطس ومشروبات": UNSPLASH("photo-1573080496219-bb080dd4f877")
   };
-
-  function makeFallback(label, emoji, seed) {
-    const colors = ["#5c2a33", "#4a2228", "#6e2c34", "#3d1c21", "#7a353f"];
-    const bg = colors[seed % colors.length];
-    const safe = String(label).replace(/&/g, "و").replace(/</g, "").replace(/>/g, "");
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="260">
-      <rect width="100%" height="100%" fill="${bg}"/>
-      <text x="50%" y="47%" fill="#f6c716" font-size="62" text-anchor="middle">${emoji}</text>
-      <text x="50%" y="72%" fill="#ffffff" font-size="34" font-weight="bold" text-anchor="middle" font-family="Arial">${safe}</text>
-      <text x="50%" y="88%" fill="#f6c716" font-size="20" text-anchor="middle" font-family="Arial">Pizza Semsem - The Best</text>
-    </svg>`;
-    return "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(svg)));
-  }
 
   const menuData = [
     {
       category: "البيتزا",
       items: [
-        { name: "بيتزا مارجريتا", prices: { "كبير": 175, "وسط": 115 } },
+        { name: "بيتزا مارجريتا", desc: "صلصة طماطم إيطالي، جبنة موتزاريلا غنية، وزعتر", prices: { "كبير": 175, "وسط": 115 } },
         { name: "بيتزا سوسيس", prices: { "كبير": 210, "وسط": 140 } },
         { name: "بيتزا لحم مفروم", prices: { "كبير": 210, "وسط": 140 } },
         { name: "بيتزا سجق", prices: { "كبير": 210, "وسط": 140 } },
         { name: "بيتزا بسطرمة", prices: { "كبير": 225, "وسط": 150 } },
         { name: "بيتزا مشروم", prices: { "كبير": 210, "وسط": 140 } },
-        { name: "بيتزا مشكل جبن", prices: { "كبير": 210, "وسط": 140 } },
+        { name: "بيتزا مشكل جبن", desc: "ميكس موتزاريلا، رومي، شيدر، وجبنة كريمي", prices: { "كبير": 210, "وسط": 140 } },
         { name: "بيتزا فراخ", prices: { "كبير": 230, "وسط": 150 } },
-        { name: "بيتزا كرسبي كرانش", prices: { "كبير": 225, "وسط": 150 } },
-        { name: "بيتزا مشكل فراخ", prices: { "كبير": 230, "وسط": 155 } },
-        { name: "بيتزا تشكين باربكيو", prices: { "كبير": 250, "وسط": 170 } },
-        { name: "بيتزا تشكين رانش", prices: { "كبير": 250, "وسط": 170 } },
-        { name: "بيتزا مشكل لحوم", prices: { "كبير": 250, "وسط": 165 } },
-        { name: "بيتزا سوبريم", prices: { "كبير": 250, "وسط": 165 } },
+        { name: "بيتزا كرسبي كرانش", desc: "قطع دجاج مقرمشة مع خضار وجبنة موتزاريلا", prices: { "كبير": 225, "وسط": 150 } },
+        { name: "بيتزا مشكل فراخ", desc: "تشكيلة فراخ مشوية وكرسبي مع فلفل وزيتون وموتزاريلا", prices: { "كبير": 230, "وسط": 155 } },
+        { name: "بيتزا تشكين باربكيو", desc: "قطع فراخ متبلة بصوص الباربكيو المدخن وموتزاريلا", badge: "مميز ⭐", prices: { "كبير": 250, "وسط": 170 } },
+        { name: "بيتزا تشكين رانش", desc: "قطع دجاج طازجة، صوص رانش كريمي، وموتزاريلا", badge: "الأكثر طلباً 🔥", featured: true, prices: { "كبير": 250, "وسط": 170 } },
+        { name: "بيتزا مشكل لحوم", desc: "سجق، بسطرمة، لحم مفروم، وسوسيس مع موتزاريلا", badge: "الأكثر طلباً 🔥", featured: true, prices: { "كبير": 250, "وسط": 165 } },
+        { name: "بيتزا سوبريم", desc: "لحوم مشكلة مع مشروم، فلفل ألوان، وزيتون", prices: { "كبير": 250, "وسط": 165 } },
         { name: "بيتزا تونة", prices: { "كبير": 240, "وسط": 175 } },
         { name: "بيتزا سبيط", prices: { "كبير": 310, "وسط": 205 } },
         { name: "بيتزا جمبري", prices: { "كبير": 340, "وسط": 235 } },
-        { name: "بيتزا فواكه البحر", prices: { "كبير": 360, "وسط": 255 } }
+        { name: "بيتزا فواكه البحر", desc: "جمبري، سبيط، كابوريا، وجبنة موتزاريلا بطعم إسكندراني", badge: "الأكثر طلباً 🔥", featured: true, prices: { "كبير": 360, "وسط": 255 } }
       ]
     },
     {
       category: "المكرونات",
       items: [
-        { name: "مكرونه مفروم", prices: { "كبير": 105, "وسط": 75 } },
-        { name: "مكرونه سجق", prices: { "كبير": 105, "وسط": 75 } },
-        { name: "مكرونه بسطرمة", prices: { "كبير": 115, "وسط": 85 } },
-        { name: "مكرونه مشروم", prices: { "كبير": 105, "وسط": 75 } },
-        { name: "مكرونه فراخ", prices: { "كبير": 115, "وسط": 90 } },
-        { name: "مكرونه مشكل لحوم", prices: { "كبير": 135, "وسط": 90 } },
-        { name: "مكرونه مشكل جبن", prices: { "كبير": 130, "وسط": 90 } },
-        { name: "مكرونه نجرسكو فراخ", prices: { "كبير": 125, "وسط": 90 } },
-        { name: "مكرونه الفريدو", prices: { "كبير": 125, "وسط": 90 } },
-        { name: "مكرونه سوسيس", prices: { "كبير": 105, "وسط": 75 } },
-        { name: "مكرونه مشكل فراخ", prices: { "كبير": 135, "وسط": 95 } },
-        { name: "مكرونه تونه", prices: { "كبير": 140, "وسط": 100 } },
-        { name: "مكرونه سبيط", prices: { "كبير": 195, "وسط": 125 } },
-        { name: "مكرونه جمبري", prices: { "كبير": 230, "وسط": 160 } },
-        { name: "مكرونه فواكه البحر", prices: { "كبير": 245, "وسط": 170 } },
-        { name: "مكرونه اسباجتي صليصة", prices: { "كبير": 45, "وسط": 30 } }
+        { name: "مكرونة مفروم", prices: { "كبير": 105, "وسط": 75 } },
+        { name: "مكرونة سجق", prices: { "كبير": 105, "وسط": 75 } },
+        { name: "مكرونة بسطرمة", prices: { "كبير": 115, "وسط": 85 } },
+        { name: "مكرونة مشروم", prices: { "كبير": 105, "وسط": 75 } },
+        { name: "مكرونة فراخ", prices: { "كبير": 115, "وسط": 90 } },
+        { name: "مكرونة مشكل لحوم", prices: { "كبير": 135, "وسط": 90 } },
+        { name: "مكرونة مشكل جبن", prices: { "كبير": 130, "وسط": 90 } },
+        { name: "مكرونة نجرسكو فراخ", desc: "صوص أبيض كريمي، قطع فراخ، زيتون، ووش جبنة جراتان", badge: "الأكثر طلباً 🔥", featured: true, prices: { "كبير": 125, "وسط": 90 } },
+        { name: "مكرونة ألفريدو", desc: "مكرونة بالصوص الأبيض الغني مع قطع الدجاج والمشروم", prices: { "كبير": 125, "وسط": 90 } },
+        { name: "مكرونة سوسيس", prices: { "كبير": 105, "وسط": 75 } },
+        { name: "مكرونة مشكل فراخ", prices: { "كبير": 135, "وسط": 95 } },
+        { name: "مكرونة تونة", prices: { "كبير": 140, "وسط": 100 } },
+        { name: "مكرونة سبيط", prices: { "كبير": 195, "وسط": 125 } },
+        { name: "مكرونة جمبري", prices: { "كبير": 230, "وسط": 160 } },
+        { name: "مكرونة فواكه البحر", prices: { "كبير": 245, "وسط": 170 } },
+        { name: "مكرونة اسباجتي صلصة", prices: { "كبير": 45, "وسط": 30 } }
       ]
     },
     {
       category: "إضافات",
+      hint: "💡 كل إضافة بتضيفها تقدر تحدد من جوه السلة عايزها على أنهي صنف بالتحديد (حتى لو ضفت نفس الإضافة لصنفين مختلفين)",
       items: [
-        { name: "لحوم", prices: { "كبير": 40, "وسط": 25 } },
-        { name: "جبنة", prices: { "كبير": 45, "وسط": 30 } },
-        { name: "اسماك", prices: { "كبير": 80, "وسط": 50 } },
-        { name: "صوصات", prices: { "كبير": 30, "وسط": 20 } }
+        { name: "إضافة لحوم", prices: { "كبير": 40, "وسط": 25 } },
+        { name: "إضافة جبنة", prices: { "كبير": 45, "وسط": 30 } },
+        { name: "إضافة أسماك", prices: { "كبير": 80, "وسط": 50 } },
+        { name: "إضافة صوصات", prices: { "كبير": 30, "وسط": 20 } }
       ]
     },
     {
@@ -406,12 +1975,12 @@
         { name: "فطيرة مشكل جبن", prices: { "وسط": 155, "وسط وش بيتزا": 185, "كبير": 240, "كبير وش بيتزا": 285, "رول ويتش": 125 } },
         { name: "فطيرة فراخ", prices: { "وسط": 170, "وسط وش بيتزا": 200, "كبير": 260, "كبير وش بيتزا": 290, "رول ويتش": 135 } },
         { name: "فطيرة كرسبي كرانش", prices: { "وسط": 170, "وسط وش بيتزا": 200, "كبير": 260, "كبير وش بيتزا": 290, "رول ويتش": 135 } },
-        { name: "فطيرة مشكل لحوم", prices: { "وسط": 185, "وسط وش بيتزا": 215, "كبير": 265, "كبير وش بيتزا": 310, "رول ويتش": 145 } },
+        { name: "فطيرة مشكل لحوم", desc: "سجق، بسطرمة، لحم مفروم، وسوسيس بعجينة فطير مورّقة", badge: "مميز ⭐", prices: { "وسط": 185, "وسط وش بيتزا": 215, "كبير": 265, "كبير وش بيتزا": 310, "رول ويتش": 145 } },
         { name: "فطيرة مشكل فراخ", prices: { "وسط": 185, "وسط وش بيتزا": 225, "كبير": 290, "كبير وش بيتزا": 320, "رول ويتش": 145 } },
         { name: "فطيرة تونة", prices: { "وسط": 175, "وسط وش بيتزا": 205, "كبير": 285, "كبير وش بيتزا": 310, "رول ويتش": 160 } },
         { name: "فطيرة سبيط", prices: { "وسط": 235, "وسط وش بيتزا": 265, "كبير": 340, "كبير وش بيتزا": 385, "رول ويتش": 180 } },
         { name: "فطيرة جمبري", prices: { "وسط": 255, "وسط وش بيتزا": 285, "كبير": 380, "كبير وش بيتزا": 425, "رول ويتش": 185 } },
-        { name: "فطيرة فواكة البحر", prices: { "وسط": 285, "وسط وش بيتزا": 315, "كبير": 410, "كبير وش بيتزا": 455, "رول ويتش": 215 } }
+        { name: "فطيرة فواكه البحر", prices: { "وسط": 285, "وسط وش بيتزا": 315, "كبير": 410, "كبير وش بيتزا": 455, "رول ويتش": 215 } }
       ]
     },
     {
@@ -419,23 +1988,23 @@
       items: [
         { name: "فطيرة سكر", prices: { "سعر": 35 } },
         { name: "فطيرة كاستر", prices: { "سعر": 40 } },
-        { name: "فطيرة بقاشة", prices: { "سعر": 55 } },
-        { name: "فطيرة قرفه", prices: { "سعر": 55 } },
-        { name: "فطيرة جوز هند و زبيب", prices: { "سعر": 60 } },
+        { name: "فطيرة بغاشة", prices: { "سعر": 55 } },
+        { name: "فطيرة قرفة", prices: { "سعر": 55 } },
+        { name: "فطيرة جوز هند وزبيب", prices: { "سعر": 60 } },
         { name: "فطيرة قشطة وعسل", prices: { "سعر": 95 } },
-        { name: "فطيرة فواكة طبيعية", prices: { "سعر": 110 } },
+        { name: "فطيرة فواكه طبيعية", prices: { "سعر": 110 } },
         { name: "فطيرة مكسرات", prices: { "سعر": 150 } },
-        { name: "فطيرة شوكولاتة قشطه", prices: { "سعر": 165 } },
+        { name: "فطيرة شوكولاتة قشطة", prices: { "سعر": 165 } },
         { name: "فطيرة نوتيلا", prices: { "سعر": 110 } },
         { name: "فطيرة شوكولاتة مكسرات", prices: { "سعر": 170 } },
-        { name: "فطيرة سمسم حلو", prices: { "سعر": 200 } }
+        { name: "فطيرة سمسم حلو", desc: "خلطة سمسم الخاصة بالقشطة، المكسرات، الشوكولاتة والعسل", badge: "مميز ⭐", featured: true, prices: { "سعر": 200 } }
       ]
     },
     {
       category: "كريب حادق",
       items: [
         { name: "كريب رومي", prices: { "سعر": 85 } },
-        { name: "كريب مودزريلا", prices: { "سعر": 85 } },
+        { name: "كريب موتزاريلا", prices: { "سعر": 85 } },
         { name: "كريب شيدر", prices: { "سعر": 85 } },
         { name: "كريب كيري", prices: { "سعر": 90 } },
         { name: "كريب مفروم", prices: { "سعر": 95 } },
@@ -444,11 +2013,11 @@
         { name: "كريب سوسيس", prices: { "سعر": 100 } },
         { name: "كريب مشكل جبن", prices: { "سعر": 100 } },
         { name: "كريب بانيه", prices: { "سعر": 105 } },
-        { name: "كريب استربس", prices: { "سعر": 140 } },
+        { name: "كريب استربس", desc: "شرائح دجاج استربس مقرمشة مع بطاطس، موتزاريلا وصوصات", badge: "الأكثر طلباً 🔥", prices: { "سعر": 140 } },
         { name: "كريب برجر", prices: { "سعر": 120 } },
         { name: "كريب مشكل لحوم", prices: { "سعر": 135 } },
         { name: "كريب بطاطس", prices: { "سعر": 80 } },
-        { name: "كريب كفته", prices: { "سعر": 100 } },
+        { name: "كريب كفتة", prices: { "سعر": 100 } },
         { name: "كريب مشروم", prices: { "سعر": 100 } },
         { name: "كريب شاورما فراخ", prices: { "سعر": 110 } },
         { name: "كريب فاهيتا", prices: { "سعر": 110 } },
@@ -465,8 +2034,8 @@
         { name: "كريب شوكولاتة موز", prices: { "سعر": 100 } },
         { name: "كريب هوهوز", prices: { "سعر": 100 } },
         { name: "كريب حلاوة قشطة", prices: { "سعر": 100 } },
-        { name: "كريب اوريو", prices: { "سعر": 100 } },
-        { name: "كريب فواكة", prices: { "سعر": 90 } }
+        { name: "كريب أوريو", prices: { "سعر": 100 } },
+        { name: "كريب فواكه", prices: { "سعر": 90 } }
       ]
     },
     {
@@ -480,21 +2049,64 @@
   ];
 
   const ITEMS_MAP = {};
+  const UPSELL_IDS = [];
   let nextId = 1;
 
-  menuData.forEach((group, gIdx) => {
-    group.items.forEach(item => {
-      item.id = nextId++;
-      item.emoji = CATEGORY_EMOJI[group.category] || "🍽️";
-      ITEMS_MAP[item.id] = {
-        id: item.id,
-        name: item.name,
-        prices: item.prices,
-        emoji: item.emoji,
-        category: group.category
-      };
+  function indexMenu() {
+    nextId = 1;
+    UPSELL_IDS.length = 0;
+    menuData.forEach((group) => {
+      group.items.forEach((item) => {
+        item.id = nextId++;
+        item.emoji = CATEGORY_EMOJI[group.category] || "🍽️";
+        item.category = group.category;
+        item.available = item.available !== false;
+        item.searchText = normalizeArabic(`${item.name} ${item.desc || ""} ${group.category}`);
+        ITEMS_MAP[item.id] = item;
+        if (group.category === "بطاطس ومشروبات") {
+          UPSELL_IDS.push(item.id);
+        }
+      });
     });
-  });
+  }
+
+  function normalizeArabic(text) {
+    return String(text || "")
+      .toLowerCase()
+      .replace(/[\u064B-\u065F\u0670\u0640]/g, "")
+      .replace(/[أإآ]/g, "ا")
+      .replace(/ة/g, "ه")
+      .replace(/ى/g, "ي")
+      .replace(/ؤ/g, "و")
+      .replace(/ئ/g, "ي")
+      .trim();
+  }
+
+  function toWesternDigits(str) {
+    return String(str || "").replace(/[٠-٩]/g, d => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
+  }
+
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function makeFallback(label, emoji, seed) {
+    const colors = ["#181820", "#1E1B24", "#24191D", "#1A1D24", "#221C18"];
+    const bg = colors[seed % colors.length];
+    const safe = String(label).replace(/&/g, "و").replace(/</g, "").replace(/>/g, "");
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="900" height="260">
+      <rect width="100%" height="100%" fill="${bg}"/>
+      <text x="50%" y="47%" fill="#E5A93C" font-size="62" text-anchor="middle">${emoji}</text>
+      <text x="50%" y="72%" fill="#ffffff" font-size="34" font-weight="bold" text-anchor="middle" font-family="Arial">${safe}</text>
+      <text x="50%" y="88%" fill="#E5A93C" font-size="20" text-anchor="middle" font-family="Arial">Pizza Semsem - The Best</text>
+    </svg>`;
+    return "data:image/svg+xml;base64," + btoa(unescape(encodeURIComponent(svg)));
+  }
 
   function bannerError(imgEl, category, seed) {
     imgEl.onerror = null;
@@ -502,172 +2114,548 @@
     imgEl.src = makeFallback(category, emoji, seed);
   }
 
+  indexMenu();
+
+  /* ================= الحالة والتخزين ================= */
   let cart = [];
   let activeCategory = "الكل";
   let searchQuery = "";
+  let gpsCoords = null; // { lat, lng }
 
+  function makeUid() {
+    return "u" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
+  }
+
+  function loadCart() {
+    try {
+      const saved = JSON.parse(localStorage.getItem(CART_STORAGE_KEY) || "[]");
+      if (!Array.isArray(saved)) return [];
+      return saved
+        .filter(c => ITEMS_MAP[c.id] && ITEMS_MAP[c.id].prices[c.size] !== undefined && c.qty > 0)
+        .map(c => ({
+          uid: c.uid || makeUid(),
+          id: c.id,
+          name: ITEMS_MAP[c.id].name,
+          size: c.size,
+          price: ITEMS_MAP[c.id].prices[c.size],
+          qty: Number(c.qty) || 1,
+          emoji: ITEMS_MAP[c.id].emoji,
+          category: ITEMS_MAP[c.id].category,
+          targetItem: c.targetItem || ""
+        }));
+    } catch {
+      return [];
+    }
+  }
+
+  function saveCart() {
+    try {
+      localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+    } catch {}
+  }
+
+  function renderZonesSelect() {
+    const select = document.getElementById("custZone");
+    select.innerHTML = DELIVERY_ZONES.map(z =>
+      `<option value="${escapeHtml(z.id)}">${escapeHtml(z.label)}</option>`
+    ).join("");
+  }
+
+  function loadCustomerData() {
+    try {
+      const data = JSON.parse(localStorage.getItem(CUSTOMER_STORAGE_KEY) || "{}");
+      if (data.name) document.getElementById("custName").value = data.name;
+      if (data.phone) document.getElementById("custPhone").value = data.phone;
+      if (data.address) document.getElementById("custAddress").value = data.address;
+      if (data.notes) document.getElementById("custNotes").value = data.notes;
+      if (data.zone) document.getElementById("custZone").value = data.zone;
+      if (data.orderType === "استلام") {
+        const pickupRadio = document.querySelector('input[name="orderType"][value="استلام"]');
+        if (pickupRadio) pickupRadio.checked = true;
+      }
+      handleOrderTypeChange(false);
+    } catch {}
+  }
+
+  function saveCustomerData() {
+    try {
+      const data = {
+        name: document.getElementById("custName").value,
+        phone: document.getElementById("custPhone").value,
+        zone: document.getElementById("custZone").value,
+        address: document.getElementById("custAddress").value,
+        notes: document.getElementById("custNotes").value,
+        orderType: document.querySelector('input[name="orderType"]:checked')?.value || "توصيل"
+      };
+      localStorage.setItem(CUSTOMER_STORAGE_KEY, JSON.stringify(data));
+    } catch {}
+  }
+
+  function updateReorderButtons() {
+    let hasLast = false;
+    try {
+      const last = JSON.parse(localStorage.getItem(LAST_ORDER_KEY) || "[]");
+      hasLast = Array.isArray(last) && last.length > 0;
+    } catch {}
+    document.getElementById("heroReorderBtn").style.display = hasLast ? "inline-flex" : "none";
+    document.getElementById("cartReorderBtn").style.display = hasLast ? "inline-flex" : "none";
+  }
+
+  function reorderLastOrder() {
+    try {
+      const last = JSON.parse(localStorage.getItem(LAST_ORDER_KEY) || "[]");
+      if (!Array.isArray(last) || last.length === 0) {
+        showToast("مفيش طلب سابق محفوظ");
+        return;
+      }
+      cart = last
+        .filter(c => ITEMS_MAP[c.id] && ITEMS_MAP[c.id].prices[c.size] !== undefined)
+        .map(c => ({
+          uid: makeUid(),
+          id: c.id,
+          name: ITEMS_MAP[c.id].name,
+          size: c.size,
+          price: ITEMS_MAP[c.id].prices[c.size],
+          qty: Number(c.qty) || 1,
+          emoji: ITEMS_MAP[c.id].emoji,
+          category: ITEMS_MAP[c.id].category,
+          targetItem: c.targetItem || ""
+        }));
+      saveCart();
+      renderMenu();
+      updateCartUI();
+      openCart();
+      showToast("تم استرجاع آخر طلب ليك 🔁");
+    } catch {
+      showToast("تعذر استرجاع الطلب السابق");
+    }
+  }
+
+  /* ================= حالة المطعم الأوتوماتيكية ================= */
+  function updateLiveStatus() {
+    const now = new Date();
+    const hour = now.getHours();
+    // مفتوح من 12 ظهراً (12) حتى 2 صباحاً (2)
+    const isOpen = (hour >= OPEN_HOUR) || (hour < CLOSE_HOUR);
+    const badge = document.getElementById("liveStatusBadge");
+    const text = document.getElementById("liveStatusText");
+
+    if (isOpen) {
+      badge.className = "status-badge open";
+      text.innerText = "مفتوح الآن لاستقبال الطلبات";
+    } else {
+      badge.className = "status-badge closed";
+      text.innerText = "مغلق حالياً • نفتح الساعة 12 ظهراً";
+    }
+  }
+
+  /* ================= الأكثر طلباً في Bento Grid ================= */
+  function renderTrending() {
+    const picks = [
+      { name: "بيتزا تشكين رانش", size: "وسط" },
+      { name: "بيتزا فواكه البحر", size: "وسط" },
+      { name: "مكرونة نجرسكو فراخ", size: "كبير" },
+      { name: "فطيرة سمسم حلو", size: "سعر" }
+    ];
+
+    const grid = document.getElementById("trendingGrid");
+    grid.innerHTML = picks.map(p => {
+      const item = Object.values(ITEMS_MAP).find(i => i.name === p.name);
+      if (!item) return "";
+      const price = item.prices[p.size];
+      const sizeLabel = p.size === "سعر" ? "" : ` (${p.size})`;
+      return `
+        <div class="trending-item">
+          <div>
+            <div class="trending-top">
+              <div class="trending-name">${item.emoji} ${escapeHtml(item.name)}</div>
+              <span class="trending-tag">الأكثر طلباً</span>
+            </div>
+            ${item.desc ? `<div class="trending-desc">${escapeHtml(item.desc)}</div>` : ""}
+          </div>
+          <div class="trending-footer">
+            <span class="trending-price">${price} ج${escapeHtml(sizeLabel)}</span>
+            <button type="button" class="trending-add-btn" onclick="addToCartById(${item.id}, '${p.size}')">+ أضف</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+
+  /* ================= التابات والمنيو ================= */
   const tabsContainer = document.getElementById("tabsContainer");
   const menuContainer = document.getElementById("menuContainer");
-  const drawerBody = document.getElementById("drawerBody");
+  const controlsBar = document.getElementById("controlsBar");
+  const searchInput = document.getElementById("searchInput");
+  const searchClear = document.getElementById("searchClear");
+
+  function getCartQty(id, size) {
+    return cart
+      .filter(c => c.id === id && c.size === size)
+      .reduce((sum, c) => sum + c.qty, 0);
+  }
 
   function renderTabs() {
     const cats = ["الكل", ...menuData.map(g => g.category)];
-    tabsContainer.innerHTML = cats.map(cat => `
-      <button class="tab-btn ${activeCategory === cat ? 'active' : ''}" onclick="selectCategory('${cat}')">${cat}</button>
-    `).join('');
+    tabsContainer.innerHTML = cats.map(cat => {
+      const emoji = cat === "الكل" ? "✨" : (CATEGORY_EMOJI[cat] || "");
+      return `
+        <button type="button" class="tab-btn ${activeCategory === cat ? 'active' : ''}" onclick="selectCategory('${cat}')">
+          <span>${emoji}</span><span>${cat}</span>
+        </button>
+      `;
+    }).join("");
   }
 
   function selectCategory(cat) {
     activeCategory = cat;
     renderTabs();
     renderMenu();
+    const menuTop = menuContainer.getBoundingClientRect().top + window.scrollY - controlsBar.offsetHeight - 8;
+    if (window.scrollY > menuTop) {
+      window.scrollTo({ top: Math.max(0, menuTop), behavior: "smooth" });
+    }
   }
 
+  // IntersectionObserver لظهور الكروت بنعومة
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("revealed");
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.06, rootMargin: "0px 0px -20px 0px" });
+
   function renderMenu() {
+    const normalizedQuery = normalizeArabic(searchQuery);
     let html = "";
+
     menuData.forEach((group, gIdx) => {
       if (activeCategory !== "الكل" && activeCategory !== group.category) return;
 
       const filteredItems = group.items.filter(item =>
-        item.name.toLowerCase().includes(searchQuery.toLowerCase())
+        item.available !== false && (!normalizedQuery || item.searchText.includes(normalizedQuery))
       );
       if (filteredItems.length === 0) return;
 
       const banner = categoryBanners[group.category];
+      const emoji = CATEGORY_EMOJI[group.category] || "🍽️";
 
-      // بانر صورة واحد لكل قسم
       html += `
         <div class="section-banner-wrap">
-          <img src="${banner}" alt="${group.category}" onerror="bannerError(this, '${group.category}', ${gIdx})">
+          <img src="${banner}" alt="${escapeHtml(group.category)}" loading="lazy" onerror="bannerError(this, '${group.category}', ${gIdx})">
           <div class="section-banner-overlay">
-            <h2 class="section-title">${group.category}</h2>
+            <div class="section-title-group">
+              <h2 class="section-title"><span>${emoji}</span><span>${escapeHtml(group.category)}</span></h2>
+              <span class="section-count">${filteredItems.length} صنف متاح</span>
+            </div>
           </div>
         </div>
       `;
 
+      if (group.hint) {
+        html += `<div class="section-hint">${escapeHtml(group.hint)}</div>`;
+      }
+
       html += `<div class="menu-grid">`;
       filteredItems.forEach(item => {
-        html += `<div class="item-card">`;
-        html += `<div class="item-name">${item.name}</div>`;
+        const featuredClass = item.featured ? "featured-card" : "";
+        html += `<div class="item-card ${featuredClass}" data-glow>`;
+        html += `<div class="item-head">`;
+        html += `<div class="item-name">${escapeHtml(item.name)}</div>`;
+        if (item.badge) {
+          html += `<span class="item-badge">${escapeHtml(item.badge)}</span>`;
+        }
+        html += `</div>`;
+
+        if (item.desc) {
+          html += `<div class="item-desc">${escapeHtml(item.desc)}</div>`;
+        }
+
         html += `<div class="prices">`;
         Object.entries(item.prices).forEach(([size, price]) => {
           const label = size === "سعر" ? "" : `${size}: `;
-          html += `
-            <div class="price-pill" onclick="addToCartById(${item.id}, '${size}')">
-              <span>${label}<b>${price}</b> ج</span>
-            </div>
-          `;
+          const qty = getCartQty(item.id, size);
+
+          if (qty > 0 && item.category !== "إضافات") {
+            html += `
+              <div class="pill-stepper">
+                <span class="pill-stepper-label">${escapeHtml(label)}<b>${price}</b> ج</span>
+                <button type="button" class="mini-step-btn minus" onclick="decrementByItem(${item.id}, '${size}')" aria-label="إنقاص">−</button>
+                <span class="mini-step-qty">${qty}</span>
+                <button type="button" class="mini-step-btn" onclick="addToCartById(${item.id}, '${size}')" aria-label="زيادة">+</button>
+              </div>
+            `;
+          } else {
+            const extraCount = qty > 0 ? `<span style="background:var(--gold-bright);color:#111;border-radius:999px;padding:0 6px;font-size:11px;font-weight:900;">×${qty}</span>` : "";
+            html += `
+              <button type="button" class="price-pill" onclick="addToCartById(${item.id}, '${size}')">
+                <span class="pill-plus">+</span>
+                <span>${escapeHtml(label)}<b>${price}</b> ج</span>
+                ${extraCount}
+              </button>
+            `;
+          }
         });
         html += `</div></div>`;
       });
       html += `</div>`;
     });
 
-    menuContainer.innerHTML = html || `<p style="text-align:center; padding:30px; color:#ccc;">لا توجد نتائج مطابقة للبحث</p>`;
+    menuContainer.innerHTML = html || `<p style="text-align:center; padding:45px 15px; color:var(--muted); font-size:15px;">لا توجد نتائج مطابقة للبحث «${escapeHtml(searchQuery)}»</p>`;
+
+    // تفعيل الظهور التدريجي وتتبع الإضاءة
+    menuContainer.querySelectorAll(".item-card").forEach(card => {
+      revealObserver.observe(card);
+    });
   }
 
+  /* ================= إدارة السلة ================= */
   function addToCartById(id, size) {
     const item = ITEMS_MAP[id];
     if (!item) return;
     const price = item.prices[size];
-    const existing = cart.find(c => c.id === id && c.size === size);
 
-    if (existing) {
-      existing.qty += 1;
-    } else {
+    // الإضافات تتضاف كسطر مستقل عشان العميل يقدر يربط كل إضافة بصنف مختلف
+    if (item.category === "إضافات") {
       cart.push({
+        uid: makeUid(),
         id: item.id,
         name: item.name,
         size: size,
         price: price,
         qty: 1,
-        emoji: item.emoji
+        emoji: item.emoji,
+        category: item.category,
+        targetItem: ""
       });
+    } else {
+      const existing = cart.find(c => c.id === id && c.size === size);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          uid: makeUid(),
+          id: item.id,
+          name: item.name,
+          size: size,
+          price: price,
+          qty: 1,
+          emoji: item.emoji,
+          category: item.category,
+          targetItem: ""
+        });
+      }
     }
+
+    saveCart();
     updateCartUI();
+    renderMenu();
+    bumpCartButton();
     showToast(`تمت إضافة ${item.name} للسلة 🛒`);
   }
 
-  function changeQty(id, size, delta) {
-    const item = cart.find(c => c.id === id && c.size === size);
+  function decrementByItem(id, size) {
+    const idx = cart.findIndex(c => c.id === id && c.size === size);
+    if (idx === -1) return;
+    cart[idx].qty -= 1;
+    if (cart[idx].qty <= 0) {
+      cart.splice(idx, 1);
+    }
+    saveCart();
+    updateCartUI();
+    renderMenu();
+  }
+
+  function changeQtyByUid(uid, delta) {
+    const item = cart.find(c => c.uid === uid);
     if (!item) return;
     item.qty += delta;
     if (item.qty <= 0) {
-      cart = cart.filter(c => !(c.id === id && c.size === size));
+      cart = cart.filter(c => c.uid !== uid);
     }
+    saveCart();
     updateCartUI();
+    renderMenu();
   }
 
-  function removeFromCart(id, size) {
-    cart = cart.filter(c => !(c.id === id && c.size === size));
+  function removeByUid(uid) {
+    cart = cart.filter(c => c.uid !== uid);
+    saveCart();
     updateCartUI();
+    renderMenu();
+  }
+
+  function updateExtraTarget(uid, targetValue) {
+    const item = cart.find(c => c.uid === uid);
+    if (!item) return;
+    item.targetItem = targetValue;
+    saveCart();
   }
 
   function clearCart() {
     if (cart.length === 0) return;
     if (confirm("هل تريد تفريغ السلة بالكامل؟")) {
       cart = [];
+      saveCart();
       updateCartUI();
+      renderMenu();
+    }
+  }
+
+  function bumpCartButton() {
+    const btn = document.getElementById("cartInfoBtn");
+    btn.classList.remove("bump");
+    void btn.offsetWidth;
+    btn.classList.add("bump");
+    setTimeout(() => btn.classList.remove("bump"), 220);
+  }
+
+  function getSelectedZoneObj() {
+    const zoneId = document.getElementById("custZone")?.value || "";
+    return DELIVERY_ZONES.find(z => z.id === zoneId) || DELIVERY_ZONES[0];
+  }
+
+  function handleZoneChange() {
+    saveCustomerData();
+    updateTotals();
+  }
+
+  function handleOrderTypeChange(shouldSave = true) {
+    const orderType = document.querySelector('input[name="orderType"]:checked')?.value || "توصيل";
+    const deliveryWrap = document.getElementById("deliveryFieldsWrap");
+    const deliveryLine = document.getElementById("deliveryLine");
+    const labelDelivery = document.getElementById("labelDelivery");
+    const labelPickup = document.getElementById("labelPickup");
+
+    if (orderType === "استلام") {
+      deliveryWrap.classList.add("hidden-field");
+      deliveryLine.classList.add("hidden-field");
+      labelDelivery.classList.remove("selected");
+      labelPickup.classList.add("selected");
+    } else {
+      deliveryWrap.classList.remove("hidden-field");
+      deliveryLine.classList.remove("hidden-field");
+      labelDelivery.classList.add("selected");
+      labelPickup.classList.remove("selected");
+    }
+
+    if (shouldSave) saveCustomerData();
+    updateTotals();
+  }
+
+  function updateTotals() {
+    const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+    const count = cart.reduce((sum, item) => sum + item.qty, 0);
+    const orderType = document.querySelector('input[name="orderType"]:checked')?.value || "توصيل";
+    const zoneObj = getSelectedZoneObj();
+    const deliveryFee = (orderType === "توصيل" && typeof zoneObj.fee === "number") ? zoneObj.fee : 0;
+    const grandTotal = subtotal + deliveryFee;
+
+    document.getElementById("cartCount").innerText = count;
+    document.getElementById("cartTotal").innerText = subtotal;
+    document.getElementById("subtotalText").innerText = `${subtotal} جنيه`;
+
+    if (orderType === "توصيل") {
+      document.getElementById("deliveryFeeText").innerText =
+        typeof zoneObj.fee === "number" ? `${zoneObj.fee} جنيه (${zoneObj.id})` : "تُحدد حسب المنطقة";
+      document.getElementById("drawerTotal").innerText =
+        typeof zoneObj.fee === "number" ? `${grandTotal} جنيه` : `${subtotal} جنيه + توصيل`;
+    } else {
+      document.getElementById("drawerTotal").innerText = `${subtotal} جنيه`;
     }
   }
 
   function updateCartUI() {
-    const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-    const count = cart.reduce((sum, item) => sum + item.qty, 0);
+    const emptyBox = document.getElementById("emptyCartBox");
+    const itemsList = document.getElementById("cartItemsList");
+    const upsellBox = document.getElementById("upsellBox");
+    const upsellList = document.getElementById("upsellList");
+    const formBox = document.getElementById("customerFormBox");
+    const summaryLines = document.getElementById("summaryLines");
 
-    document.getElementById("cartTotal").innerText = total;
-    document.getElementById("cartCount").innerText = count;
-    document.getElementById("drawerTotal").innerText = `${total} جنيه`;
-
-    const prevName = document.getElementById("custName")?.value || "";
-    const prevPhone = document.getElementById("custPhone")?.value || "";
-    const prevAddress = document.getElementById("custAddress")?.value || "";
-    const prevNotes = document.getElementById("custNotes")?.value || "";
-    const prevType = document.querySelector('input[name="orderType"]:checked')?.value || "توصيل";
+    updateTotals();
+    updateReorderButtons();
 
     if (cart.length === 0) {
-      drawerBody.innerHTML = `<div class="empty-cart">🛒 السلة فاضية حالياً<br>اختار أكلاتك من المنيو وهتظهر هنا</div>`;
+      emptyBox.style.display = "flex";
+      itemsList.innerHTML = "";
+      upsellBox.style.display = "none";
+      formBox.style.display = "none";
+      summaryLines.style.display = "none";
       return;
     }
 
-    let itemsHtml = cart.map(item => {
+    emptyBox.style.display = "none";
+    formBox.style.display = "flex";
+    summaryLines.style.display = "flex";
+
+    const mainItems = cart.filter(c => c.category !== "إضافات" && c.category !== "بطاطس ومشروبات");
+    const mainLabels = mainItems.map(m => {
+      const s = m.size !== "سعر" ? ` (${m.size})` : "";
+      return `${m.name}${s}`;
+    });
+
+    itemsList.innerHTML = cart.map(item => {
       const sizeText = item.size !== "سعر" ? ` (${item.size})` : "";
+      let extraSelectorHtml = "";
+
+      if (item.category === "إضافات") {
+        if (!item.targetItem && mainLabels.length === 1) {
+          item.targetItem = mainLabels[0];
+          saveCart();
+        }
+        const options = [
+          `<option value="">— اختر الصنف (أو اكتب في الملاحظات) —</option>`,
+          ...mainLabels.map(lbl => `<option value="${escapeHtml(lbl)}" ${item.targetItem === lbl ? "selected" : ""}>${escapeHtml(lbl)}</option>`),
+          `<option value="منفصل / جانبي" ${item.targetItem === "منفصل / جانبي" ? "selected" : ""}>تقديم منفصل / جانبي</option>`
+        ].join("");
+
+        extraSelectorHtml = `
+          <div class="extra-target-box">
+            <span>على:</span>
+            <select onchange="updateExtraTarget('${item.uid}', this.value)">
+              ${options}
+            </select>
+          </div>
+        `;
+      }
+
       return `
         <div class="cart-row">
-          <div class="cart-emoji">${item.emoji}</div>
-          <div class="cart-row-info">
-            <div class="cart-row-title">${item.name}${sizeText}</div>
-            <div class="cart-row-sub">السعر: <b>${item.price} ج</b> × ${item.qty} = <b>${item.price * item.qty} ج</b></div>
+          <div class="cart-row-main">
+            <div class="cart-emoji">${item.emoji}</div>
+            <div class="cart-row-info">
+              <div class="cart-row-title">${escapeHtml(item.name)}${escapeHtml(sizeText)}</div>
+              <div class="cart-row-sub">السعر: <b>${item.price} ج</b> × ${item.qty} = <b>${item.price * item.qty} ج</b></div>
+            </div>
+            <div class="qty-controls">
+              <button type="button" class="qty-btn" onclick="changeQtyByUid('${item.uid}', -1)">−</button>
+              <span class="qty-num">${item.qty}</span>
+              <button type="button" class="qty-btn" onclick="changeQtyByUid('${item.uid}', 1)">+</button>
+              <button type="button" class="remove-btn" title="حذف" onclick="removeByUid('${item.uid}')">🗑️</button>
+            </div>
           </div>
-          <div class="qty-controls">
-            <button class="qty-btn" onclick="changeQty(${item.id}, '${item.size}', -1)">−</button>
-            <span class="qty-num">${item.qty}</span>
-            <button class="qty-btn" onclick="changeQty(${item.id}, '${item.size}', 1)">+</button>
-            <button class="remove-btn" title="حذف" onclick="removeFromCart(${item.id}, '${item.size}')">🗑️</button>
-          </div>
+          ${extraSelectorHtml}
         </div>
       `;
     }).join("");
 
-    const formHtml = `
-      <div class="customer-form">
-        <h4>📋 بيانات الطلب</h4>
-        <div class="radio-group">
-          <label class="radio-label">
-            <input type="radio" name="orderType" value="توصيل" ${prevType === "توصيل" ? "checked" : ""}> 🛵 توصيل
-          </label>
-          <label class="radio-label">
-            <input type="radio" name="orderType" value="استلام" ${prevType === "استلام" ? "checked" : ""}> 🏪 استلام من الفرع
-          </label>
-        </div>
-        <input type="text" id="custName" placeholder="الاسم بالكامل *" value="${prevName}">
-        <input type="tel" id="custPhone" placeholder="رقم الموبايل *" value="${prevPhone}">
-        <input type="text" id="custAddress" placeholder="العنوان / المنطقة (للتوصيل)" value="${prevAddress}">
-        <textarea id="custNotes" rows="2" placeholder="ملاحظات إضافية (بدون بصل، حار، إلخ)">${prevNotes}</textarea>
-      </div>
-    `;
-
-    drawerBody.innerHTML = itemsHtml + formHtml;
+    // اقتراحات البطاطس والمشروبات
+    upsellList.innerHTML = UPSELL_IDS.map(id => {
+      const u = ITEMS_MAP[id];
+      const price = u.prices["سعر"];
+      const qty = getCartQty(id, "سعر");
+      const qtyText = qty > 0 ? ` (×${qty})` : "";
+      return `
+        <button type="button" class="upsell-btn" onclick="addToCartById(${id}, 'سعر')">
+          <span>+ ${escapeHtml(u.name)}${qtyText}</span>
+          <b>${price} ج</b>
+        </button>
+      `;
+    }).join("");
+    upsellBox.style.display = "block";
   }
 
   function openCart() {
@@ -683,6 +2671,38 @@
     document.body.classList.remove("no-scroll");
   }
 
+  /* ================= تحديد الموقع بالـ GPS ================= */
+  function detectGPSLocation() {
+    const btn = document.getElementById("gpsBtn");
+    if (!navigator.geolocation) {
+      showToast("المتصفح لا يدعم تحديد الموقع");
+      return;
+    }
+    btn.innerText = "⏳ جاري تحديد موقعك...";
+    btn.disabled = true;
+
+    navigator.geolocation.getCurrentPosition(
+      (pos) => {
+        gpsCoords = {
+          lat: pos.coords.latitude.toFixed(6),
+          lng: pos.coords.longitude.toFixed(6)
+        };
+        btn.disabled = false;
+        btn.classList.add("located");
+        btn.innerText = "✅ تم تحديد موقعك (هيتبعت تلقائياً في واتساب)";
+        showToast("تم التقاط موقعك بنجاح 📍");
+      },
+      () => {
+        btn.disabled = false;
+        btn.classList.remove("located");
+        btn.innerText = "📍 حدد موقعي الحالي (GPS) لتوصيل أسرع";
+        showToast("اسمح للمتصفح بالوصول للموقع أو اكتب العنوان يدوياً");
+      },
+      { enableHighAccuracy: true, timeout: 10000 }
+    );
+  }
+
+  /* ================= إرسال الطلب عبر واتساب ================= */
   function sendWhatsAppOrder() {
     if (cart.length === 0) {
       showToast("السلة فاضية، اختار أصناف أولاً!");
@@ -690,57 +2710,205 @@
       return;
     }
 
-    const name = document.getElementById("custName")?.value.trim();
-    const phone = document.getElementById("custPhone")?.value.trim();
-    const address = document.getElementById("custAddress")?.value.trim();
-    const notes = document.getElementById("custNotes")?.value.trim();
-    const orderType = document.querySelector('input[name="orderType"]:checked')?.value || "توصيل";
+    const nameEl = document.getElementById("custName");
+    const phoneEl = document.getElementById("custPhone");
+    const addressEl = document.getElementById("custAddress");
+    const notesEl = document.getElementById("custNotes");
 
-    if (!name || !phone) {
-      showToast("من فضلك اكتب الاسم ورقم الموبايل");
+    [nameEl, phoneEl, addressEl].forEach(el => el.classList.remove("field-error"));
+
+    const name = nameEl.value.trim();
+    const rawPhone = toWesternDigits(phoneEl.value).replace(/[\s\-()]/g, "");
+    const address = addressEl.value.trim();
+    const notes = notesEl.value.trim();
+    const orderType = document.querySelector('input[name="orderType"]:checked')?.value || "توصيل";
+    const zoneObj = getSelectedZoneObj();
+
+    if (!name) {
+      nameEl.classList.add("field-error");
+      nameEl.focus();
+      showToast("من فضلك اكتب اسمك");
       return;
     }
-    if (orderType === "توصيل" && !address) {
-      showToast("من فضلك اكتب العنوان للتوصيل");
+
+    // التحقق من رقم الموبايل المصري (11 رقم يبدأ بـ 010/011/012/015)
+    const egyptPhoneRegex = /^01[0125][0-9]{8}$/;
+    if (!egyptPhoneRegex.test(rawPhone)) {
+      phoneEl.classList.add("field-error");
+      phoneEl.focus();
+      showToast("اكتب رقم موبايل مصري صحيح (11 رقم يبدأ بـ 01)");
       return;
     }
+
+    if (orderType === "توصيل" && !address && !gpsCoords) {
+      addressEl.classList.add("field-error");
+      addressEl.focus();
+      showToast("اكتب العنوان أو اضغط تحديد الموقع (GPS)");
+      return;
+    }
+
+    phoneEl.value = rawPhone;
+    saveCustomerData();
+
+    // حفظ آخر طلب لإعادة الطلب بضغطة واحدة مستقبلاً
+    try {
+      localStorage.setItem(LAST_ORDER_KEY, JSON.stringify(cart));
+      updateReorderButtons();
+    } catch {}
 
     let msg = "مرحباً Pizza Semsem 👋\n";
-    msg += `نوع الطلب: ${orderType}\n`;
-    msg += `الاسم: ${name}\n`;
-    msg += `الموبايل: ${phone}\n`;
-    if (address) msg += `العنوان: ${address}\n`;
-    msg += `\n🧾 تفاصيل الطلب:\n`;
+    msg += `📦 نوع الطلب: ${orderType}\n`;
+    msg += `👤 الاسم: ${name}\n`;
+    msg += `📱 الموبايل: ${rawPhone}\n`;
 
+    if (orderType === "توصيل") {
+      if (zoneObj.id) msg += `🏙️ المنطقة: ${zoneObj.id}\n`;
+      if (address) msg += `📍 العنوان: ${address}\n`;
+      if (gpsCoords) {
+        msg += `🗺️ اللوكيشن (GPS): https://maps.google.com/?q=${gpsCoords.lat},${gpsCoords.lng}\n`;
+      }
+    }
+
+    msg += `\n🧾 تفاصيل الطلب:\n`;
     cart.forEach((item, i) => {
       const sizeText = item.size !== "سعر" ? ` (${item.size})` : "";
-      msg += `${i + 1}. ${item.name}${sizeText} × ${item.qty} = ${item.price * item.qty} جنيه\n`;
+      const targetText = item.category === "إضافات" && item.targetItem ? ` [على: ${item.targetItem}]` : "";
+      msg += `${i + 1}. ${item.name}${sizeText}${targetText} × ${item.qty} = ${item.price * item.qty} ج\n`;
     });
 
-    const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-    msg += `\n💰 الإجمالي: ${total} جنيه`;
-    if (notes) msg += `\n📝 ملاحظات: ${notes}`;
+    const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+    msg += `\n💵 إجمالي الأصناف: ${subtotal} جنيه`;
+
+    if (orderType === "توصيل") {
+      if (typeof zoneObj.fee === "number") {
+        msg += `\n🛵 مصاريف التوصيل (${zoneObj.id}): ${zoneObj.fee} جنيه`;
+        msg += `\n💰 الإجمالي النهائي: ${subtotal + zoneObj.fee} جنيه`;
+      } else {
+        msg += `\n💰 الإجمالي: ${subtotal} جنيه (غير شامل التوصيل)`;
+      }
+    } else {
+      msg += `\n💰 الإجمالي النهائي: ${subtotal} جنيه`;
+    }
+
+    if (notes) {
+      msg += `\n📝 ملاحظات: ${notes}`;
+    }
 
     window.open(`https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(msg)}`, "_blank");
   }
 
+  /* ================= مشاركة المنيو ================= */
+  async function shareMenu() {
+    const shareData = {
+      title: "منيو بيتزا سمسم - Pizza Semsem",
+      text: "شوف منيو بيتزا سمسم واختار أكلتك أونلاين 🍕",
+      url: window.location.href
+    };
+    if (navigator.share) {
+      try {
+        await navigator.share(shareData);
+        return;
+      } catch {}
+    }
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      showToast("تم نسخ رابط المنيو 🔗");
+    } catch {
+      showToast("انسخ الرابط من شريط المتصفح للمشاركة");
+    }
+  }
+
+  /* ================= مزامنة اختيارية مع Google Sheets ================= */
+  async function syncFromGoogleSheet() {
+    if (!GOOGLE_SHEET_CSV_URL) return;
+    try {
+      const res = await fetch(GOOGLE_SHEET_CSV_URL);
+      if (!res.ok) return;
+      const csv = await res.text();
+      const lines = csv.trim().split(/\r?\n/).slice(1);
+      let updated = false;
+      lines.forEach(line => {
+        const [name, size, priceStr, availStr] = line.split(",").map(s => (s || "").trim().replace(/^"|"$/g, ""));
+        if (!name) return;
+        const target = Object.values(ITEMS_MAP).find(i => normalizeArabic(i.name) === normalizeArabic(name));
+        if (!target) return;
+        const priceNum = Number(priceStr);
+        if (size && !Number.isNaN(priceNum) && priceNum > 0) {
+          target.prices[size] = priceNum;
+          updated = true;
+        }
+        if (availStr === "0" || availStr.toLowerCase() === "false") {
+          target.available = false;
+          updated = true;
+        }
+      });
+      if (updated) {
+        renderTrending();
+        renderMenu();
+      }
+    } catch {}
+  }
+
+  /* ================= الإضاءة التفاعلية للماوس ================= */
+  document.addEventListener("pointermove", (e) => {
+    const card = e.target.closest("[data-glow]");
+    if (!card) return;
+    const rect = card.getBoundingClientRect();
+    card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
+    card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+  });
+
+  /* ================= Toast وأحداث عامة ================= */
   let toastTimer;
   function showToast(text) {
     const t = document.getElementById("toast");
     t.innerText = text;
     t.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => t.classList.remove("show"), 1800);
+    toastTimer = setTimeout(() => t.classList.remove("show"), 2100);
   }
 
-  document.getElementById("searchInput").addEventListener("input", (e) => {
-    searchQuery = e.target.value.trim();
+  searchInput.addEventListener("input", (e) => {
+    searchQuery = e.target.value;
+    searchClear.classList.toggle("visible", searchQuery.length > 0);
     renderMenu();
   });
 
+  searchClear.addEventListener("click", () => {
+    searchInput.value = "";
+    searchQuery = "";
+    searchClear.classList.remove("visible");
+    searchInput.focus();
+    renderMenu();
+  });
+
+  ["custName", "custPhone", "custAddress", "custNotes"].forEach(id => {
+    document.getElementById(id).addEventListener("input", () => {
+      document.getElementById(id).classList.remove("field-error");
+      saveCustomerData();
+    });
+  });
+
+  window.addEventListener("scroll", () => {
+    const btn = document.getElementById("scrollTopBtn");
+    btn.classList.toggle("show", window.scrollY > 450);
+  }, { passive: true });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") closeCart();
+  });
+
+  /* ================= التشغيل المبدئي ================= */
+  renderZonesSelect();
+  cart = loadCart();
+  loadCustomerData();
+  updateLiveStatus();
+  setInterval(updateLiveStatus, 60000);
+  renderTrending();
   renderTabs();
   renderMenu();
   updateCartUI();
+  syncFromGoogleSheet();
 </script>
 
 </body>
